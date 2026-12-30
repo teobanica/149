@@ -1,0 +1,1348 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[expansion=false]{microtype}
+\usepackage[titles]{tocloft}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citeblue,
+    linkcolor=linkred,
+    urlcolor=urlgreen,
+    pdftitle={Commuting families of Hadamard matrices 1: affine dimension},
+    pdfauthor={T. Banica and S. Pineda Montoya}
+}
+
+\newtheorem*{introdefinition}{Definition}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\newtheorem*{theoremE}{Theorem E}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+
+\ifdefined\pdfinfoomitdate
+    \pdfinfoomitdate=1
+    \pdfsuppressptexinfo=15
+    \pdftrailerid{}
+\fi
+
+\raggedbottom
+
+\title{Commuting families of Hadamard matrices\\1: affine dimension}
+\author{T. Banica and S. Pineda Montoya}
+\date{}
+
+\begin{document}
+\postdisplaypenalty=10000
+
+\maketitle
+
+\begin{abstract}
+A fixed interchange of $2$ columns can turn a noncommuting family of complex Hadamard matrices into a commuting one. How many parameters can such a family have? For affine families of order $N$, counting scalars, we prove the sharp bound $(N+\sqrt N)/2$ at square orders and the bound $[N/2]$ otherwise. For a deformed tensor product we compute the dimension after any fixed permutation and rephasing of the columns. For Fourier matrices of groups of orders $m,n$ the upper bound for these products is attained exactly when the groups have a common quotient of order $\gcd(m,n)$. We count the maximizing permutations and determine the exact dimensions for cyclic and elementary abelian factors of the same prime power order. Finally we allow row and column phases to vary continuously. For $2$ nontrivial factors the full dephased parameter torus admits commuting representatives only at sizes $2,2$. Locally the sizes $3,3$ are also possible.
+\end{abstract}
+
+\begingroup
+\color{linkred}
+\setlength{\cftbeforesecskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\tableofcontents
+\endgroup
+
+\addtolength{\abovedisplayskip}{-2.35pt}
+\addtolength{\belowdisplayskip}{-2.35pt}
+
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take the Fourier matrix of order $2$, tensor it with itself, and insert a parameter $q\in\mathbb T$ as in the construction of Di\c t\u a \cite{dit}. Here are $2$ ways to write the resulting matrix
+$$A_q=\begin{pmatrix}
+1&1&1&1\\
+1&-1&1&-1\\
+1&q&-1&-q\\
+1&-q&-1&q
+\end{pmatrix},\qquad
+B_q=\begin{pmatrix}
+1&1&1&1\\
+1&1&-1&-1\\
+1&-1&q&-q\\
+1&-1&-q&q
+\end{pmatrix}.$$
+Here $B_q$ is obtained from $A_q$ by interchanging columns $2$ and $3$. As complex Hadamard matrices these are equivalent. They are even equivalent as continuous families in the sense of \cite{families}, since the interchange is the same for every $q$. But let us multiply $2$ of the matrices. With rows and columns numbered from $1$ to $4$, we have
+$$(A_qA_r-A_rA_q)_{22}=2(r-q),\qquad B_qB_r=B_rB_q=B_{qr}B_1 .$$
+Thus no $2$ distinct members of the first family commute, and all the members of the second family commute.
+
+The question of finding a single permutation of the columns which makes a given family commuting came up at the end of \cite{eigen}, in connection with Fourier eigenarrays. The example above suggests going back to the usual equivalence relation for Hadamard matrices. In multiplying $2$ matrices, the order in which the columns of the first meet the rows of the second matters. Which identifications work? And how many independent parameters can we have, once an identification has been chosen?
+
+The following notion will be our main object of study throughout this series.
+
+\begin{samepage}
+\begin{introdefinition}
+A commuting family of complex Hadamard matrices of order $N$ is a family $H=(H_x)_{x\in X}$ of matrices in $M_N(\mathbb C)$ satisfying the following conditions.
+\begin{enumerate}
+\setlength{\itemsep}{0pt}
+\item $|(H_x)_{ij}|=1$ for any $x,i,j$.
+\item $H_xH_x^*=NI$ for any $x$.
+\item $H_xH_y=H_yH_x$ for any $x,y$.
+\end{enumerate}
+When $X$ is a topological space, the family is called continuous if the map $x\to H_x$ is continuous.
+\end{introdefinition}
+\end{samepage}
+
+Thus the flat unitaries $U_x=H_x/\sqrt N$ have a common orthonormal basis of eigenvectors, valid for the whole family.
+
+Our first problem is a dimension problem. We start with the affine families of Tadej and \.Zyczkowski \cite{tz}, allowing the row and column phases to vary. Here the arguments of the entries are affine functions of real parameters. We count the dimension of the real span of their linear parts, including the scalar direction whenever it occurs. Here $[x]$ is the integer part of $x$.
+
+\begin{samepage}
+\begin{theoremA}\hypertarget{A}{}
+For a pairwise commuting affine family of complex Hadamard matrices of order $N$ the dimension is at most
+$$\frac{N+\sqrt N}{2}\quad\text{if $N$ is a square},\qquad \left[\frac N2\right]\quad\text{otherwise}.$$
+The first bound is attained at every square order.
+\end{theoremA}
+\end{samepage}
+
+For example, write $N=m^2$, put $w=e^{2\pi i/m}$ and let $Q$ be a symmetric $m\times m$ matrix of phases. The matrices
+$$(H_Q)_{ia,jb}=w^{aj-ib}Q_{ij}\qquad(i,a,j,b\in\mathbb Z_m)$$
+give an extremal family. Replacing the minus sign with a plus sign changes the symmetry required of $Q$. In that case the relevant condition is $Q_{ij}=Q_{j,-i}$, which arose in the Fourier eigenarray problem of \cite{eigen}. At $m=2$ the $2$ signs agree, but already at $m=3$ we obtain dimensions $6$ and $3$.
+
+In the example with the minus sign and symmetric $Q$, each entry of $Q$ multiplies a whole block. In a basis obtained by applying the Fourier transform inside each block, $H_Q/m$ interchanges the vectors indexed by $(i,j)$ and $(j,i)$ and multiplies them by their common phase. The sums and differences of these vectors give a basis of eigenvectors independent of $Q$.
+
+For complex Hadamard matrices $A,B$ of orders $m,n$ and a phase table $Q\in\mathbb T^{m\times n}$ we use the right Di\c t\u a deformation \cite{first}
+$$(A\otimes_Q B)_{ia,jb}=A_{ij} B_{ab} Q_{ib}.$$
+The $2$ signs above correspond to $2$ choices of column permutation for this product. In general we allow a fixed monomial unitary $P$, that is, a permutation with a phase on each of its nonzero entries. The matrices being compared are $(A\otimes_Q B)P$, with the same $P$ throughout.
+
+We call the table $Q$ dephased when its first row and column consist of ones. A dephased table gives a dephased product if the $2$ factors are dephased. A subsequent change of columns may of course destroy this property.
+
+To see what is being counted, first fix a table $R$ in the family. For another table $Q$, mark each cell with the ratio $Q_{ib}/R_{ib}$. Commutation will force some of these ratios to be equal. Once the equalities are known, each independent ratio varies on a circle. In particular a translate of a torus below simply means that we multiply the entries of $R$ by these phases.
+
+\begin{samepage}
+\begin{theoremB}\hypertarget{B}{}
+Let $A,B$ be complex Hadamard matrices of orders $m,n$, respectively, and put $d=\gcd(m,n)$. For any fixed monomial unitary $P$ of size $mn$, a nonempty set of parameters $Q$ for which the matrices
+$$(A\otimes_Q B)P$$
+commute pairwise is contained in a translate of a torus of dimension at most
+$$\frac{d(d+1)}2\quad\text{or}\quad\frac{d(d-1)}2$$
+according as the tables are arbitrary or dephased. In the latter case the translate can be taken in the dephased parameter space.
+\end{theoremB}
+\end{samepage}
+
+In particular $2$ coprime sizes allow only scalar variation. The full dephased parameter space has dimension $(m-1)(n-1)$, so for $m,n\ge2$ the opening example is exceptional. In order to discuss equality in general, take the Fourier matrices of finite abelian groups $G,H$. We write $F_G$ for such a matrix and $F_N$ in the cyclic case $G=\mathbb Z_N$.
+
+For example, the rows of $F_6$ and of $F_{10}$ can both be sorted into even and odd rows. In each matrix the product of $2$ rows, taken entry by entry, respects this division. In general we look for a common set of labels for the $2$ groups, with addition of labels corresponding to multiplication of rows.
+
+\begin{samepage}
+\begin{theoremC}\hypertarget{C}{}
+Let $A,B$ be Fourier matrices of finite abelian groups $G,H$ of orders $m,n$. Either bound of Theorem~\hyperlink{B}{B} is attained for some fixed monomial unitary precisely when there exist surjective morphisms
+$$G\to L,\qquad H\to L,\qquad |L|=\gcd(m,n).$$
+In that case a permutation suffices.
+\end{theoremC}
+\end{samepage}
+
+For instance the cyclic groups always attain the bounds. For $2$ groups of the same order, equality requires an isomorphism. The distinction between $\mathbb Z_4$ and $\mathbb Z_2^2$ can thus be detected from commuting families in order $16$.
+
+There is more information in the equality case. We will recover the paired cosets from the nonzero entries of $P$, describe all the maximizing tables and count the permutations. What happens when the largest common quotient has order $h<d$? The construction with that quotient still gives dimensions $h(h+1)/2$ and $h(h-1)/2$. The next result shows how far these numbers can be from the answer. It also distinguishes a permutation from a permutation followed by fixed phase changes.
+
+\begin{samepage}
+\begin{theoremD}\hypertarget{D}{}
+For the Fourier matrices of $G=\mathbb Z_{p^a}$ and $H=\mathbb F_p^a$, with $p$ prime, $a\ge1$ and $n=p^a$, the largest dimensions over fixed changes of columns are
+$$\begin{array}{c|cc}
+ &\text{Arbitrary tables}&\text{Dephased tables}\\
+\midrule
+\text{Permutations}&\frac{z(z+1)}2 & \frac{z(z-1)}2\\[4pt]
+\text{Monomial unitaries}&n+\frac{p(n-1)}2 & n+\frac{p(n-1)}2-z
+\end{array}$$
+where $z=1+a(p-1)$ in both rows.
+\end{theoremD}
+\end{samepage}
+
+For $p=a=2$ we obtain $(6,3)$ and $(7,4)$, whereas the quotient of order $2$ gives $(3,1)$. For fixed $p$ the largest common quotient still has order $p$ as $a$ increases. We give a version of the theorem with additional common elementary abelian factors.
+
+We will prove several further results for arbitrary finite abelian groups. We will see in particular how to simplify the problem by passing to suitable quotients, and how the different coordinates can interact in a product of cyclic groups.
+
+Up to this point the permutations and the phases attached to them have been fixed. The equivalence of continuous Hadamard families in \cite{families} allows the row and column phases to depend continuously on the parameter. We ask whether this freedom can be used to make the whole dephased parameter space commuting. The output matrices need not be dephased.
+
+\begin{samepage}
+\begin{theoremE}
+Let $A,B$ be complex Hadamard matrices of orders $m,n\ge2$. Allow fixed permutations and continuous row and column phases. The family $A\otimes_Q B$ over the full dephased parameter torus admits pairwise commuting representatives exactly for $m=n=2$. On a nonempty open subset the possibilities are
+$$(m,n)=(2,2),\ (3,3),$$
+and in the second case the least degree of a connected finite cover of the full torus allowing commuting representatives is $3$.
+\end{theoremE}
+\end{samepage}
+
+At order $9$ the $4$ free entries of a dephased table may all vary locally. We shall see exactly which product of these entries needs a cube root. More generally, the products of the entries along rows and columns give an obstruction whose order can be computed for any $2$ factors.
+
+The paper is organized as follows. Sections 1-2 deal with affine families and the $2$ Fourier constructions. In Sections 3-4 we obtain a graph criterion and count the independent parameters. Sections 5-6 concern common quotients and equality. In Sections 7-8 we treat the cyclic and elementary abelian factors. Sections 9-10 deal with continuous changes of phases. Section 11 gives examples, counts and questions about continuous families. Section 12 describes the computational checks.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of the manuscript. Anthropic Claude helped with the reports, sometimes leading to new theorems. We are very grateful to both.
+
+\section{Commuting affine families}
+
+Continuous Hadamard matrices can be viewed as matrices over $C(X)$ for a compact space $X$, as in \cite{families}. The equations for such a matrix test one point of $X$ at a time. To compare $2$ different points by matrix multiplication we have to identify the column labels with the row labels. We fix this identification throughout the family.
+
+\begin{samepage}
+\begin{definition}
+A family $(H_x)_{x\in X}$ of complex Hadamard matrices of order $N$ is called commuting if
+$$H_xH_y=H_yH_x$$
+for all $x,y\in X$, with ordinary matrix multiplication.
+\end{definition}
+\end{samepage}
+
+The commuting unitaries $H_x/\sqrt N$ have a common orthonormal eigenbasis. Indeed, diagonalize one nonscalar member and continue on its eigenspaces. The $N$ eigenvalues give a first dimension bound of $N$ for smooth families.
+
+Write $\Delta_N$ for the diagonal algebra and $V$ for the unitary whose columns form this basis. Our matrices belong to $V\Delta_N V^*$. Hopkins and Nicoara \cite{hn} proved that if every minor of $V$ is nonzero, this algebra contains only finitely many complex Hadamard matrices up to scalars. Thus a connected family varying by more than scalars forces a vanishing minor in every common eigenbasis.
+
+Smaller commutative algebras also give examples. Ikuta and Munemasa \cite{im} construct complex Hadamard matrices in the Bose-Mesner algebra of a symmetric association scheme with $3$ classes.
+
+For $V$ the normalized Fourier matrix we get the circulant matrices $C_{ij}=x_{j-i}$, with indices in $\mathbb Z_N$. Both $x$ and its normalized Fourier transform must have entries of modulus $1$. For such biunimodular vectors see F\"uhr and Rzeszotnik \cite{fr}, and for unimodular cyclic roots see \cite{cyclic}. In prime order Haagerup \cite{haag} proved finiteness for $x_0=1$. This also follows from the criterion above, since every minor of the prime Fourier matrix is nonzero by Chebotarev's theorem \cite{tao}.
+
+For $m^2$ dividing $N$, Backelin \cite{back} constructed a family of cyclic $N$-roots of dimension $m-1$. At $N=m^2$ the construction of Bj\"orck and Saffari \cite{bs} gives, in particular,
+$$x_{mr+h}=z_h w^{rh},\qquad 0\le r,h<m,\quad w=e^{\frac{2\pi i}{m}},\quad z_h\in\mathbb T.$$
+Indeed, with $w_N=e^{2\pi i/N}$ we have $w_N^m=w$, and hence
+$$\frac1m\sum_{j=0}^{N-1}x_j w_N^{-jk}=\frac1m\sum_{h=0}^{m-1}z_h w_N^{-hk}\sum_{r=0}^{m-1} w^{r(h-k)}.$$
+The inner sum selects the unique $h$ with $h=k\ (m)$, giving a number of modulus $1$ after normalization. The $m$ phases $z_h$ are independent. A different common eigenbasis will allow $m(m+1)/2$ phases.
+
+We write an affine family in the form
+$$(H_x)_{ij}=(H_0)_{ij}e^{i\langle b_{ij},x\rangle}, \qquad b_{ij}\in\mathbb R^k,\quad x\in\mathbb R^k.$$
+It suffices that the equations hold in an open set, since all the functions involved are real analytic. We count the dimension of the real span of the $b_{ij}$. When the frequencies are integral we can equally well work on the parameter torus. This convention includes the scalar direction whenever it occurs.
+
+One should distinguish this dimension from the defect of a single matrix. The defect comes from linearizing the Hadamard equations at one point, as in Tadej and \.Zyczkowski \cite{tzdef}. For Fourier matrices see \cite{defect,first}. For the higher order equations see Barros e S\'a and Bengtsson \cite{higher}. Nicoara and White \cite{nw} construct separate analytic deformations of a Fourier matrix with linearly independent derivatives. Here $2$ matrices corresponding to any $2$ parameter values must commute. We use this condition before counting the directions.
+
+There are $2$ natural bases here. In the coordinate basis we know the dependence of every entry on $x$. In a common eigenbasis we know that all the matrices are diagonal, but each eigenvalue may at first sight involve many exponentials. Its modulus rules this out.
+
+\begin{samepage}
+\begin{lemma}\label{monomial}
+If a finite sum $f(x)=\sum_{b\in S}c_b e^{i\langle b,x\rangle}$ has modulus $1$ on $\mathbb R^k$, with distinct real frequencies and nonzero coefficients, then $S$ has one element.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+Choose a line on which the frequencies are distinct. If there are at least $2$, the largest difference in the expansion of $|f|^2$ occurs just once, with a nonzero coefficient. This contradicts linear independence of exponentials on the line. The latter follows, for instance, by differentiation at $0$ and the Vandermonde determinant.
+\end{proof}
+
+In a common eigenbasis each eigenvalue of $H_x/\sqrt N$ is a linear combination of the entries and has modulus $1$. The lemma thus attaches one frequency to each eigenvector. Grouping the entries by frequency now gives the following result.
+
+\begin{samepage}
+\begin{theorem}\label{envelope}
+Every commuting affine family, divided by $\sqrt N$, can be written as
+$$U_x=\sum_{b\in S}e^{i\langle b,x\rangle}T_b$$
+where the $T_b$ have disjoint entry supports and are unitary on mutually orthogonal subspaces, vanishing on their orthogonal complements. These subspaces span $\mathbb C^N$. Replacing the exponentials by arbitrary independent phases gives a commuting family of normalized Hadamard matrices.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Define $T_b$ by keeping just the entries of $U_0$ with frequency $b$. Omit empty supports. In a common eigenbasis every off-diagonal entry of the expansion vanishes identically, so each $T_b$ is diagonal in this basis. Each diagonal entry of $U_x$ in the same basis has modulus $1$. By Lemma~\ref{monomial} it uses just one frequency, with coefficient of modulus $1$. Grouping the basis vectors by this frequency gives the asserted subspaces.
+
+Independent phases preserve unitarity in the common eigenbasis. They preserve the moduli of the matrix entries in the original basis because the supports are disjoint. They also preserve commutation.
+\end{proof}
+
+In particular, the number of distinct frequencies, including the zero frequency if it occurs, bounds the dimension. The ability to free all these phases is special to the simultaneous diagonalization argument.
+
+For example, if the only frequencies in a commuting family on the circle are $0,1,2$, we can replace the factors $1,z,z^2$ by $3$ arbitrary phases. The original circle sits inside a commuting family of dimension $3$. To bound its size we have to see how much room each of the $3$ coefficient matrices occupies in the common eigenbasis.
+
+\begin{samepage}
+\begin{proposition}
+Let $s=|S|$ and let $t$ be the number of rank $1$ terms in Theorem~\ref{envelope}. Then
+$$2s\le N+t,\qquad t\le\sqrt N.$$
+If $N$ is not a square, $t=0$.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+The sum of the ranks is $N$. Each term with rank greater than $1$ consumes at least $2$ dimensions, giving $N\ge t+2(s-t)$. A term of rank $1$ has the form $\lambda vv^*$ with $\|v\|=1$ and $|\lambda|=1$. At every nonzero coordinate the diagonal entry gives
+$$|v_i|^2=\frac{1}{\sqrt N}.$$
+Hence $v$ is supported on exactly $\sqrt N$ coordinates. Its matrix support is the square of that set. Disjoint matrix supports force the corresponding sets of coordinates to be disjoint, giving the second bound.
+\end{proof}
+
+The dimension is at most $(N+\sqrt N)/2$ for a square order and at most $[N/2]$ otherwise. The block construction of \cite{comm2} attains the latter bound at every order $2m^2$.
+
+At $N=m^2$, equality forces $m$ rank $1$ terms, supported on the squares of the parts of a partition into $m$ sets of size $m$. All other terms have rank $2$. A term of rank $r$ has $Nr$ nonzero entries, by computing its squared Hilbert-Schmidt norm in the $2$ bases.
+
+For an example in order $4$, take $q\in\mathbb T$ and put
+$$B_q=\begin{pmatrix}
+1&1&1&1\\
+1&1&-1&-1\\
+1&-1&q&-q\\
+1&-1&-q&q
+\end{pmatrix},\qquad v=\frac{1}{\sqrt2}(0,0,1,-1)^t.$$
+In the $2$ bases the same parameter appears in different ways. Indeed
+$$\frac{B_q}2=\left(\frac{B_1}2-vv^*\right)+qvv^* .$$
+The $2$ coefficients have ranks $3$ and $1$. The first is supported on the complement of the lower right square. The direction $q$ is therefore a spectral direction as well as a phase on a square of entries. Giving the other coefficient its own phase produces a $2$-dimensional torus. To reach the bound $3$ we must split this coefficient once more. This is what the Fourier construction below does.
+
+\section{A pair of column permutations}
+
+Let us construct commuting families attaining the bound at $N=m^2$. We use the Fourier matrix $F=(\beta(i,j))$ of a finite abelian group $G$ of order $m$. In the cyclic case $G=\mathbb Z_m$ take $\beta(i,j)=w^{ij}$ with $w=e^{2\pi i/m}$. For a product of cyclic groups take the tensor product of these matrices.
+
+More generally, we can use any symmetric Fourier matrix of $G$. Its rows are the characters of $G$, each occurring once. We label them by $G$ so that
+$$\beta(i+k,j)=\beta(i,j)\beta(k,j),\qquad \beta(i,j)=\beta(j,i)$$
+for all $i,j,k\in G$. In particular the row indexed by $0$ consists of ones, and orthogonality of the characters gives $FF^*=mI$.
+
+For $\varepsilon=\pm1$ consider
+$$(H_Q)_{ia,jb}=\beta(i,b)^\varepsilon\beta(a,j)Q_{ij}, \qquad i,a,j,b\in G,\quad |Q_{ij}|=1.$$
+We suppress the sign in the symbol $H_Q$ whenever it is fixed. The scalar product of rows $(i,a)$ and $(k,c)$ is
+$$\sum_j\beta(a-c,j)Q_{ij}\bar Q_{kj}\sum_b\beta(i-k,b)^\varepsilon.$$
+The inner sum forces $i=k$, the phases cancel, and the remaining sum forces $a=c$. Thus all these matrices are Hadamard. They arise from the product $F\otimes_Q F$ of Di\c t\u a \cite{dit} by sending the column $(j,b)$ to the old column $(\varepsilon b,j)$.
+
+\begin{samepage}
+\begin{theorem}\label{signed}
+For fixed $\varepsilon$, the matrices $H_Q$ commuting with $H_{\mathbb I}$ are precisely those with
+$$Q_{ij}=Q_{j,-\varepsilon i}\qquad(i,j\in G),$$
+where $\mathbb I$ denotes the matrix with all entries equal to $1$. For these tables the ordinary products satisfy $H_QH_R=H_RH_Q=H_{Q\circ R}H_{\mathbb I}$, with $Q\circ R$ denoting entrywise multiplication.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Put $U_Q=H_Q/m$. Make a Fourier change of basis in the second coordinate only. In the resulting orthonormal basis $\xi_{st}(i,a)=m^{-1/2}\mathbf{1}_{i=s}\beta(a,t)$ we have
+$$U_Q\xi_{st}=Q_{-\varepsilon t,s}\xi_{-\varepsilon t,s}.$$
+Indeed the sum over $b$ requires $\varepsilon i+t=0$. Thus $U_Q$ is a fixed permutation followed by multiplication by the table $Q$ in this basis. Commutation with the permutation requires constancy on the orbits of $(s,t)\to(-\varepsilon t,s)$, equivalently of its inverse. In that case the diagonal operators commute with the permutation and with one another, giving the product formula.
+\end{proof}
+
+For $\varepsilon=-1$ the condition says precisely that $Q$ is symmetric. The independent entries on and above the diagonal give $m(m+1)/2$ parameters. Thus the affine bound is sharp at every square order. A diagonal entry contributes a $1$-dimensional space, and each off-diagonal pair contributes a $2$-dimensional space, just as in the equality discussion of Section 1.
+
+Indeed, on the plane spanned by $\xi_{st},\xi_{ts}$ for $s\ne t$ the matrix of $U_Q$ in this order is
+$$Q_{st}\begin{pmatrix}0&1\\1&0\end{pmatrix}$$
+and on the line spanned by $\xi_{ss}$ it is the scalar $Q_{ss}$. This also explains why the scalar direction is included in our count.
+
+For $\varepsilon=1$ we recover the rotation construction from \cite{eigen}. If $l=|G[2]|$, where $G[2]=\{x:2x=0\}$, the $4$ fixed point counts are $m^2,l,l^2,l$. For the dephased version we impose $Q_{i0}=Q_{0j}=1$ and count on the complement of the axes. Thus the dimensions are as follows.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Identification & All parameters & Dephased parameters\\
+\midrule
+$(j,b)\to(-b,j)$ & $\frac{m(m+1)}2$ & $\frac{m(m-1)}2$\\[4pt]
+$(j,b)\to(b,j)$ & $\frac{m^2+l^2+2l}4$ & $\frac{m^2-2m+l^2}4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+By dephasing a matrix we mean making its first row and column equal to $1$ by phase changes. In both of these examples this is implemented by the new table
+$$Q^0_{ij}=\frac{Q_{ij}Q_{00}}{Q_{i0}Q_{0j}}.$$
+This table satisfies the same symmetry as $Q$. In particular the representative with $2$ axes fixed still belongs to the commuting family. No such assertion holds for arbitrary rephasings.
+
+The spectral computation also singles out the matrices introduced by Butson \cite{but}. Here $B(N,r)$ denotes the set of complex Hadamard matrices of order $N$ with $r$-th root entries. For the circulant case in small orders see Hiranandani and Schlenker \cite{hs}.
+
+\begin{samepage}
+\begin{proposition}
+For an invariant table, let $q_O$ be its common value on an orbit $O$ and let $j_O=|O|$. Then
+$$\det(XI-U_Q)=\prod_O(X^{j_O}-q_O^{j_O}).$$
+In particular $U_Q$ has finite order exactly when $H_Q\in B(m^2,r)$ for some $r$.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+On the span of the basis vectors in $O$ the action is a cyclic permutation multiplied by $q_O$. Its eigenvalues are $q_O$ times all the $j_O$-th roots of unity. This gives the polynomial and the equivalence, since $\beta$ takes values in roots of unity and the submatrix $a=b=0$ is $Q$.
+\end{proof}
+
+For the prime Fourier matrices considered in \cite{perm,bisto}, the order of the normalized matrix can depend on the permutation even when the entries are all $p$th roots of unity. For the effect of column permutations and roots of unity on the $p$-adic valuations of the Fourier eigenvalues of finite abelian groups see \cite{newton}. Here the orbit decomposition explains why the Butson condition suffices for either of our $2$ column orders, provided the table has the corresponding symmetry.
+
+At $m=2$, dephasing gives the matrices $B_q$ of Section 1. Numbering from one, exchanging columns $2$ and $3$ gives matrices $A_q$ with $(A_qA_r-A_rA_q)_{22}=2(r-q)$. The program \texttt{check.py} calls \texttt{products.py} to check both commutators. In order $9$, for $\varepsilon=-1$ the characteristic polynomial is the product of $3$ factors $X-Q_{ii}$ and $3$ factors $X^2-Q_{ij}^2$ with $i<j$. For $\varepsilon=1$ we obtain one linear factor and $2$ factors of degree $4$. This difference is visible even at $Q=\mathbb I$. For $G=\mathbb Z_m$ with $m=2,3,4$, the same program checks orthogonality and the product formula for both signs, keeping the phases as indeterminates.
+
+At $m=3$, for the $2$ signs we obtain the following dephased tables
+$$Q^-=\begin{pmatrix}
+1&1&1\\
+1&x&y\\
+1&y&z
+\end{pmatrix},\qquad
+Q^+=\begin{pmatrix}
+1&1&1\\
+1&t&t\\
+1&t&t
+\end{pmatrix}.$$
+In the first case we can read all $3$ parameters from the blocks of the matrix. Let us return to arbitrary $m$ and drop the dephasing requirement. A single member of the symmetric family often suffices to determine the entire family, even among matrices with no prescribed form.
+
+\begin{samepage}
+\begin{proposition}
+Let $G$ be a finite abelian group of order $m$, and assume $\varepsilon=-1$. Suppose $Q$ is symmetric and the $m^2$ numbers
+$$Q_{ii},\qquad Q_{ij},-Q_{ij}\quad(i<j)$$
+are distinct, for some ordering of $G$. Then the complex Hadamard matrices commuting with $H_Q$ are exactly the $H_R$ with $R$ symmetric.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+The normalized matrix acts by $Q_{ii}$ on $\xi_{ii}$ and by the flip multiplied by $Q_{ij}$ on the plane spanned by $\xi_{ij},\xi_{ji}$. The spectrum is simple. Hence any commuting normalized Hadamard matrix acts by a scalar on each of the lines and has a matrix
+$$\begin{pmatrix}
+a&b\\
+b&a
+\end{pmatrix}$$
+on each of these planes. In the original matrix block with indices $i,j$, $i\ne j$, only the coefficient $b$ of the corresponding plane contributes. Its entries are $b\beta(a',j)\overline{\beta(b',i)}/m$ at positions $(ia',jb')$. Flatness forces $|b|=1$, and unitarity then gives $a=0$. These scalars and flips describe exactly a symmetric phase table. The converse follows from Theorem~\ref{signed}.
+\end{proof}
+
+Thus at a single suitable point we recover the entire commuting torus. At $Q=\mathbb I$ the eigenvalues have large multiplicities and the argument no longer applies.
+
+\section{A test for a fixed permutation}
+
+We now allow arbitrary complex Hadamard matrices $A,B$ of orders $m,n$. Write $I,J$ for their index sets and distinguish an element $0$ in each. We use the right Di\c t\u a product as in \cite{formal}
+$$(A\otimes_Q B)_{ia,jb}=A_{ij}B_{ab}Q_{ib},\qquad i,j\in I,\quad a,b\in J.$$
+The parameter torus is $\mathbb T^{I\times J}$. The dephased parameter torus is given by $Q_{i0}=Q_{0b}=1$. We will always specify when we use this restriction.
+
+With $A_0=A/\sqrt m$, $B_0=B/\sqrt n$, set
+$$W=I_m\otimes B_0,\qquad Z=A_0\otimes I_n,\qquad \Lambda_Q=\operatorname{diag}(Q_{ib})\in\Delta_{mn}.$$
+The normalized product has the useful factorization
+$$\frac{A\otimes_Q B}{\sqrt{mn}}=W\Lambda_Q Z.$$
+This proves unitarity at once, and the entry formula gives the required moduli.
+
+Fix a monomial unitary $P$ of size $mn$. This means that each row and column has exactly one nonzero entry and that entry has modulus $1$. Allowing fixed monomial matrices on both sides gives the same question. Indeed conjugating $L(A\otimes_Q B)R$ by $L^{-1}$ gives $(A\otimes_Q B)RL$. The word fixed is important, since a conjugation depending on the parameter can destroy pairwise commutation.
+
+The point of the factorization is that the entire dependence on $Q$ is now in a diagonal matrix. Recall that for any diagonal $D$ and any matrix $M$ we have
+$$(DM-MD)_{uv}=(D_{uu}-D_{vv})M_{uv}.$$
+Thus one nonzero entry of $M$ identifies $2$ diagonal entries of $D$ if the matrices commute. The next graph records just these identifications.
+
+\begin{samepage}
+\begin{definition}
+For a fixed $P$ put $M=ZPW$. On the set of cells $I\times J$ join $u$ to $v$ when $M_{uv}\ne0$ or $M_{vu}\ne0$. Let $\mathcal C$ be the partition into connected components of this undirected graph.
+\end{definition}
+\end{samepage}
+
+The number of components can be read off once, without any search over phase parameters. The criterion even applies when no distinguished base matrix has been included in the family.
+
+\begin{samepage}
+\begin{theorem}\label{support}
+Let $E\subset\mathbb T^{I\times J}$ and $R\in E$. The matrices $(A\otimes_Q B)P$, $Q\in E$, commute pairwise precisely when
+$$\frac{Q_u}{R_u}=\frac{Q_v}{R_v}$$
+for every $Q\in E$ and every $2$ cells in the same component of $\mathcal C$. In particular the largest such parameter set containing $R$ is a translate of a torus, with one parameter per component.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Conjugation by $W^*$ gives $\Lambda_Q M$ for the normalized matrices. Commutation of $2$ of them reads
+$$\Lambda_Q M\Lambda_R M=\Lambda_R M\Lambda_Q M.$$
+Cancel $M$ on the right, and multiply the resulting equation on the left and right by $\Lambda_R^{-1}$. We obtain
+$$\Lambda_{Q/R}M=M\Lambda_{Q/R}$$
+with division entry by entry. Hence the ratios agree at the ends of each edge, and then along any path. Conversely, if $Q/R$ and $Q'/R$ are constant on each component, so is their quotient $Q/Q'$. Reversing the calculation gives commutation for every pair.
+\end{proof}
+
+In the dephased parameter torus all components meeting the axes are frozen. We may merge them into a single part, which will always have ratio $1$. Thus the number of free parameters is the number of remaining parts. This merging is used in the next section. A component projection, or a sum of these projections, commutes with $M$.
+
+For a single pair, if $Q/R$ assumes distinct values on all the cells, $M$ would have to be diagonal. When $m,n>1$ this is impossible, as will follow from the bound below. Even fewer phases can obstruct commutation.
+
+Here is a first illustration, at the $2$ extremes of the construction. For $P=I$ the matrix $M=A_0\otimes B_0$ has no zero entries. Thus all the ratios $Q_u/R_u$ must agree. In particular any $2$ commuting dephased parameters coincide. For the $2$ identical Fourier matrices and the signed interchange of Section 2, the graph for $\varepsilon=-1$ consists of $m$ isolated vertices and $\binom m2$ pairs. For $m=3$ we can record the $2$ graphs by writing the same letter on cells belonging to the same component
+$$\begin{pmatrix}
+a&a&a\\
+a&a&a\\
+a&a&a
+\end{pmatrix},\qquad
+\begin{pmatrix}
+a&b&c\\
+b&d&e\\
+c&e&f
+\end{pmatrix}.$$
+Freezing the axes leaves no free letter in the first array and the $3$ letters $d,e,f$ in the second. The program \texttt{placements.py} uses this test to count the admissible permutations.
+
+To see how a sparse matrix $M$ can occur, write
+$$P e_{ia}=z_{ia}e_{j_{ia},b_{ia}},\qquad z_{ia}\in\mathbb T.$$
+Then the entries of $M=ZPW$ are
+$$M_{(k,b),(i,t)}=\frac{1}{\sqrt{mn}}\sum_{a:\ b_{ia}=b} A_{k,j_{ia}}z_{ia}B_{at}.$$
+The permutation first groups the summands. Within each group the phases can create cancellations. These cancellations can give more independent parameters than a permutation alone.
+
+\section{Counting the independent phases}
+
+We know how to count the free phases once the change of columns is given. To get a bound independent of this choice, we use the fact that a diagonal projection onto a set of cells becomes a projection with very simple diagonal entries after conjugation by a Hadamard matrix. These entries are just proportions of occupied cells.
+
+There is a second graph, this time on the disjoint union of $I$ and $J$. It records only the positions of the nonzero entries of $P$. As above, write
+$$P e_{ia}=z_{ia}e_{j_{ia},b_{ia}},\qquad z_{ia}\in\mathbb T,$$
+and draw an edge from $i$ to $b_{ia}$ for each such assignment, retaining multiplicities. Every row vertex has degree $n$ and every column vertex degree $m$. Let the connected components have vertex sets $I_r\sqcup J_r$, $1\le r\le k$.
+
+Put $d=\gcd(m,n)$. Counting edges in each component gives
+$$n|I_r|=m|J_r|,\qquad |I_r|=\frac{c_rm}{d},\qquad |J_r|=\frac{c_rn}{d}, \qquad \sum_r c_r=d$$
+for positive integers $c_r$. In particular $k\le d$.
+
+We call the parts in Theorem~\ref{support} colors, merging the parts meeting the axes in the dephased case. A cell belongs to just one color. For a color $S$ put $S_i=\{b:(i,b)\in S\}$ and $S^b=\{i:(i,b)\in S\}$.
+
+The distinction between the graphs is important. A vertex of the first graph is a cell, and its component tells us which phase goes in that cell. A vertex of the second graph is a whole row or a whole column. Its component tells us which rows and columns have the same proportion of each phase.
+
+\begin{samepage}
+\begin{lemma}\label{freq}
+For each color $S$ there are numbers $p_{rS}\in\{0,1/d,\ldots,1\}$ such that
+$$\frac{|S_i|}{n}=p_{rS}=\frac{|S^b|}{m}$$
+whenever $i\in I_r$ and $b\in J_r$.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+The diagonal projection $E_S$ onto the cells in $S$ commutes with $M$. Therefore
+$$P W E_S W^*P^*=Z^* E_S Z.$$
+The diagonal entries of $WE_SW^*$ at $(i,a)$ are $|S_i|/n$, since $B_0$ is flat. Those of $Z^*E_SZ$ at $(j,b)$ are $|S^b|/m$, by flatness of $A_0$. Conjugation by $P$ permutes the entries as in the definition of the edges. This proves equality along each edge, and thus throughout a component. Both $np_{rS}$ and $mp_{rS}$ are integers.
+\end{proof}
+
+At any component at most $d$ frequencies are positive, since they sum to $1$. A color restricted to a single component has an additional constraint. All its cells must lie inside the rectangle $I_r\times J_r$ of that component.
+
+\begin{samepage}
+\begin{theorem}\label{bounds}
+Let $A,B$ be complex Hadamard matrices of orders $m,n$ and put $d=\gcd(m,n)$. The numbers of free phases in Theorem~\ref{support} satisfy
+$$s\le \frac{d(d+1)}2,\qquad s_0\le \frac{d(d-1)}2,$$
+where $s$ refers to unrestricted tables and $s_0$ to dephased tables.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Count incidences $(r,S)$ with $p_{rS}>0$. There are at most $kd$ incidences. In each row of $I_r$ a color confined to this component consumes at least $n/d$ places in $J_r$. Hence at most $c_r$ colors can be confined to component $r$, and at most $d$ in total can be confined to single components. Every other color costs at least $2$ incidences. This gives
+$$2s\le kd+d\le d^2+d,$$
+since the number $k$ of components is at most $d$.
+
+For dephased tables there is a frozen color containing both axes. It occurs in every row and column. Its frequency is $1$ on the component of row $0$, so at most $d-1$ components carry any free color. On each of them at most $d-1$ free colors can occur. The sum of the $c_r$ over these components is at most $d-1$. The same count, restricted to the free colors, gives
+$$2s_0\le (d-1)^2+(d-1).$$
+This is the desired bound.
+\end{proof}
+
+For coprime orders $M$ has a connected graph for every monomial $P$. $2$ matrices in a commuting family are then proportional. Even in the case of equal orders, the full dephased parameter family is usually too large.
+
+\begin{samepage}
+\begin{corollary}\label{full}
+For $m,n\ge2$ the full dephased family can be made commuting by a fixed monomial unitary on the right if and only if $m=n=2$. For $A=B=F_2$ the interchange of columns $2$ and $3$ suffices.
+\end{corollary}
+\end{samepage}
+
+\begin{proof}
+If $d=1$ the bound is zero. Otherwise the required dimension is $(m-1)(n-1)\ge(d-1)^2$. Comparison with $d(d-1)/2$ forces $d=2$ and then $m=n=2$. Every Hadamard matrix of order $2$ is the usual Fourier matrix up to row and column phases, by orthogonality. These phases on the $2$ factors give fixed monomial changes on the left and right of the entire product. Conjugating by the inverse of the left monomial moves it to the right. For the $2$ Fourier factors the column interchange gives the commuting family $B_q$ by Theorem~\ref{signed}.
+\end{proof}
+
+\section{Common quotients}
+
+For ordinary tensor products of Fourier matrices, Tadej \cite{tad} classified the products up to row and column permutations. Here the $2$ factors are given, and we seek one permutation that works for an entire family of deformed products. A common quotient of the $2$ groups supplies the labels on which the deformation can vary.
+
+For the equality problem put $I=G$, $J=H$, $2$ finite abelian groups written additively. Choose symmetric Fourier matrices $A=(\alpha(i,j))$ and $B=(\beta(a,b))$ as in Section 2. Changing the labeling of the characters of $G$ permutes the column index $j$ of $A$, and on $H$ we can permute the row index $a$ of $B$. The indices $i,b$ of the table remain unchanged. Thus a change $A'\otimes_Q B'=L(A\otimes_Q B)R$ of this kind is absorbed by replacing $P$ by $R^{-1}PL^{-1}$. We first construct a permutation from a common quotient.
+
+For example, take $G=\mathbb Z_6$ and $H=\mathbb Z_{10}$. Color a cell $(i,b)$ by the parities of $i,b$, ignoring their order. This gives $3$ colors, for even-even, odd-odd and mixed pairs. Only the odd-odd color remains free after dephasing. The reason this works is visible in the Fourier matrices themselves. Both contain the character $x\to(-1)^x$, so that in either matrix we can separate even and odd indices by taking a sum and a difference.
+
+\begin{samepage}
+\begin{theorem}\label{construct}
+Let $\rho:G\to C$ and $\sigma:H\to C$ be surjective morphisms, with $|C|=h$. There is a permutation $P$ for which the matrices $(A\otimes_Q B)P$ commute pairwise on the family
+$$Q_{ib}=q(\rho(i),\sigma(b)),\qquad q(u,v)=q(v,u).$$
+Here $q$ is any phase table on $C^2$. The dimensions with unrestricted and dephased tables are $h(h+1)/2$ and $h(h-1)/2$, respectively.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Let $\chi$ be a character of $C$. Reading $\chi$ on the labels $\rho(k)$ gives a character of $G$, hence a unique column of $A$. Similarly, reading $\chi$ on $\sigma(t)$ gives a unique row of $B$. Write $\rho^*\chi,\sigma^*\chi$ for their indices. Thus
+$$\alpha(k,\rho^*\chi)=\chi(\rho(k)),\qquad \beta(\sigma^*\chi,t)=\chi(\sigma(t)).$$
+Since $\rho,\sigma$ are onto, distinct characters give distinct columns and rows. These indices form subgroups, since multiplication of characters adds their indices. Choose representatives $a_0$ of $H/Im\,\sigma^*$ and $j_0$ of $G/Im\,\rho^*$. For each $c\in C$ match bijectively
+$$\{(i,a_0):\rho(i)=c\} \quad\text{with}\quad \{(j_0,b):\sigma(b)=c\}.$$
+Each set has $mn/h^2$ elements. For matched pairs put
+$$P e_{i,a_0+\sigma^*\chi}=e_{j_0-\rho^*\chi,b} \qquad(\chi\in\widehat C).$$
+The cosets partition the $2$ sets of indices and each of the $2$ dual maps is injective. This is therefore a permutation.
+
+Consider the entry of $M=ZPW$ between the source $(i,t)$ and target $(k,b)$. The contribution from any matched pair, up to a constant independent of $\chi$, is
+$$\sum_{\chi\in\widehat C} \overline{\chi(\rho(k))}\chi(\sigma(t)).$$
+It vanishes unless $\rho(k)=\sigma(t)$. We also have $\sigma(b)=\rho(i)$ by construction. Thus the $2$ quotient coordinates are interchanged on every nonzero entry. Symmetry of $q$ gives constancy on the components of Section 3, proving commutation. Surjectivity gives the parameter counts, since dephasing fixes exactly the entries with at least one zero index in $C^2$.
+\end{proof}
+
+For the cyclic groups $G=\mathbb Z_m$, $H=\mathbb Z_n$ take $C=\mathbb Z_d$ with $d=\gcd(m,n)$ and use reduction modulo $d$. There is a simple formula for the permutation. Use the representatives starting at zero and put
+$$i=du+r,\qquad a=a_0+\frac nd v,\qquad 0\le r,v<d,\quad 0\le a_0<\frac nd.$$
+We can take
+$$(i,a)\to \left(u-\frac md v,\ r+da_0\right)$$
+with the first component in $\mathbb Z_m$. Indeed the dual embeddings send $v$ to $(m/d)v$ and $(n/d)v$ respectively. At $m=n$ the formula reduces to the signed interchange of Section 2.
+
+As an example take $m=4$, $n=6$. The parameter table is
+$$Q=\begin{pmatrix}
+a&b&a&b&a&b\\
+b&c&b&c&b&c\\
+a&b&a&b&a&b\\
+b&c&b&c&b&c
+\end{pmatrix},\qquad a,b,c\in\mathbb T .$$
+The table is constant on pairs of parity classes and is symmetric on the quotient. In particular there is a commuting circle with $a=b=1$ through a permutation of $F_4\otimes F_6$. Theorem~\ref{bounds} excludes a second independent dephased direction for every fixed permutation of this product. The script \texttt{placements.py} checks this construction for $(m,n)=(2,4),(3,6),(4,6),(6,9)$.
+
+For an arbitrary common quotient the construction did not require a homomorphic section. In particular one can use reduction from $\mathbb Z_{p^2}$ onto $\mathbb Z_p$ for a prime $p$. We now show that an order $d$ quotient must occur whenever equality holds.
+
+\section{The equality case}
+
+Recall that the components of the graph of $M=ZPW$ give the colors of the cells, merging those meeting the axes for dephased tables. The nonzero entries of $P$ give a second graph on the rows and columns, with components $I_r\sqcup J_r$ for $1\le r\le k$. We first count incidences between components and colors, then recover a quotient from the shape of the colors in the Fourier case.
+
+To see what equality means, think of the symmetric phase table of Section 2 with some rows and columns repeated. A diagonal phase then fills a rectangle and an off-diagonal phase fills a pair of rectangles. We first recover this picture from the count. We must then prove that the repetitions come from group homomorphisms.
+
+\begin{samepage}
+\begin{lemma}\label{shape}
+Suppose $d\ge2$ and equality holds in either bound of Theorem~\ref{bounds}. Then $k=d$, with $|I_r|=m/d$ and $|J_r|=n/d$ for every $r$. In the unrestricted case the colors are exactly
+$$I_r\times J_r,\qquad (I_r\times J_s)\cup(I_s\times J_r)\quad(r\ne s),$$
+with one color per unordered pair. In the dephased case one component, indexed by $0$, contains both origins. The frozen color consists of all cells in its rows or columns, and the same description holds on the other components.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+In the unrestricted case equality forces $k=d$, hence all $c_r=1$. Each component has $d$ colors of frequency $1/d$, including one confined to that component. A confined color must fill the diagonal rectangle. All other colors occur in exactly $2$ components. Such a color can use only the $2$ corresponding off-diagonal rectangles, since the diagonal ones are filled. In each relevant row its size is $n/d$, so it fills the entire available rectangle in that row. This gives the description.
+
+For dephased tables there must be $d-1$ components carrying free colors, and at least one carrying none. Thus again $k=d$ and $c_r=1$. Both origins belong to the unique component with no free colors. The frozen color has frequency $1/d$ on each other component and these cells are already accounted for by the rows and columns of component $0$. The preceding argument applies on the remaining rectangles.
+\end{proof}
+
+Take a component $r$, different from $0$ in the dephased case. The permutation underlying $P$ sends $I_r\times H$ onto $G\times J_r$. Since $W$ preserves the first coordinate and $Z$ preserves the second, the unitary $M=ZPW$ takes the subspace on $I_r\times H$ onto the one on $G\times J_r$. The colors sharpen this observation.
+
+\begin{samepage}
+\begin{lemma}\label{rect}
+For every $s$, the restriction of $P$ to the coordinates in $I_r\times H$ conjugates the first of the following projections to the second,
+$$I_{I_r}\otimes B_0 E_{J_s} B_0^*, \qquad A_0^* E_{I_s} A_0\otimes I_{J_r}.$$
+Here $I_{I_r},I_{J_r}$ are identity matrices on the indicated sets, and $E_D$ is the diagonal projection onto $D$.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+By Lemma~\ref{shape} the color condition takes the subspace on $I_r\times J_s$ under $M$ into that on $I_s\times J_r$. This holds also for the frozen color when $s=0$, since the output column belongs to $J_r$ with $r\ne0$. The $2$ spaces have equal dimensions, so we have equality. Conjugate the corresponding coordinate projections using $M=ZPW$ and cancel the $2$ outer factors.
+\end{proof}
+
+To read this information, consider a finite abelian group $H$ with symmetric Fourier matrix $(\beta(a,b))$ and a partition into $d$ sets $J_s$ of equal size. The projections $B_0 E_{J_s}B_0^*$ have entries
+$$\frac1n\sum_{b\in J_s}\beta(a-a',b).$$
+Join indices whenever one of these entries is nonzero, using all $s$ together. The connected components are cosets of the subgroup $L_H$ generated by the differences for which at least one sum is nonzero. This follows by adding differences along paths and, conversely, translating each possible step to any starting point. The same description applies on $G$ with $A_0^*$ in place of $B_0$, the sign in the Fourier transform having no effect on the subgroup.
+
+Equivalently, we are decomposing the coordinate space into its smallest coordinate blocks invariant under all these projections. The monomial change of basis preserves the sizes of the blocks. Inside each block the trace of a projection will give its rank. In the equality case this rank turns out to be $1$, so we can recover an actual Fourier vector up to a scalar.
+
+\begin{samepage}
+\begin{theorem}\label{necessity}
+For Fourier matrices, equality in either dimension bound of Theorem~\ref{bounds} implies that the $2$ groups have isomorphic quotients of order $d$.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+The case $d=1$ is immediate. Otherwise apply Lemma~\ref{rect}. Monomial conjugation preserves the graph just described, up to relabeling, and taking copies via an identity tensor factor repeats its components. Thus $|L_H|=|L_G|=l$, say. Since $l$ divides both $m,n$ it divides $d$.
+
+Each of the projections restricted to a connected component is still a projection. Its diagonal is constantly $1/d$ and its trace is $l/d$. This is a positive integer, so $l=d$. Each set $J_s$ has indicator with Fourier support in $L_H$. Fourier inversion gives invariance under $L_H^\perp$. As $|J_s|=n/d$, the set $J_s$ must be a single coset of $L_H^\perp$. The sets $I_s$ are likewise the cosets of $L_G^\perp$.
+
+It remains to identify the $2$ quotient groups. Equality of their orders alone is insufficient. Choose one connected component on the left of Lemma~\ref{rect} and its image on the right. After translations the coordinate sets are $L_H$ and $L_G$. On these components the projections have rank $1$. If $b_s\in J_s$ and $i_s\in I_s$, their unit vectors, up to scalar phases, are
+$$\frac{1}{\sqrt d}\big(\beta(a,b_s)\big)_{a\in L_H}, \qquad \frac{1}{\sqrt d}\big(\overline{\alpha(j,i_s)}\big)_{j\in L_G}.$$
+The same monomial identifies these lines for every $s$. Thus there are a bijection $\tau:L_H\to L_G$, row phases $u_a$ and column phases $v_s$ with
+$$u_a\,\beta(a,b_s)=v_s\,\overline{\alpha(\tau(a),i_s)}.$$
+Fix a base index $s_0$. Taking the rectangle with rows $a,0$ and columns $s,s_0$ gives
+$$\beta(a,b_s-b_{s_0})= \overline{\alpha(\tau(a)-\tau(0),i_s-i_{s_0})}.$$
+As $s$ varies the characters on either side exhaust the corresponding dual group. Hence every character on $L_G$ composed with $a\to\tau(a)-\tau(0)$ is a character of $L_H$. Since characters separate points this bijection is additive. Duality now identifies $H/L_H^\perp$ and $G/L_G^\perp$ with the duals of isomorphic groups, proving the result.
+
+\end{proof}
+
+Together with Theorem~\ref{construct} this characterizes equality by the existence of a common quotient of order $d$. Keeping track of its identification on both sides gives the actual families realizing the bound.
+
+\begin{samepage}
+\begin{theorem}
+Suppose the Fourier matrices of $G,H$ attain either bound in Theorem~\ref{bounds} for a fixed monomial $P$. The largest set of tables containing $R$ and giving commuting products for this $P$ in the corresponding parameter space has the form
+$$Q_{ib}=R_{ib}\,q(\rho(i),\sigma(b)+t),\qquad q(u,v)=q(v,u),$$
+where $\rho:G\to C$ and $\sigma:H\to C$ are surjective morphisms, $|C|=d$, and $t\in C$. For permutations one has $t=0$. For dephased tables one also has $t=0$ and $q$ is dephased. Conversely all these possibilities occur.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Assume $d>1$, as the assertion is clear for $d=1$. In the proof of Theorem~\ref{necessity} take $s_0$ with $0\in I_{s_0}$ and choose $i_{s_0}=0$. Put $T(a)=\tau(a)-\tau(0)$. Using additive notation for $C=\widehat{L_H}$, define
+$$\rho(i)(a)=\overline{\alpha(T(a),i)},\qquad \sigma(b)(a)=\beta(a,b),\qquad t=-\sigma(b_{s_0}).$$
+These are surjections by duality. The rectangle identity says exactly that $\rho(i)=\sigma(b)+t$ for $i\in I_s$, $b\in J_s$. Different components have different values. By Lemma~\ref{shape} the free cells of each color are therefore the cells belonging to the corresponding unordered pair of quotient labels. Apply Theorem~\ref{support} to $Q/R$.
+
+In the dephased case $J_{s_0}$ contains $0$, so $t=0$. In the permutation case the identification of the $2$ systems of lines in Theorem~\ref{necessity} has constant row phase. As the line for $i_{s_0}=0$ consists of constant vectors, $\beta(a,b_{s_0})$ is constant on $L_H$ and so equals $1$. This again gives $t=0$.
+
+For the converse, match the pairs in Theorem~\ref{construct} with $\rho(i)=\sigma(b)+t$. Set
+$$P e_{i,a_0+\sigma^*\chi}=\chi(t)e_{j_0-\rho^*\chi,b}.$$
+The character sum now requires $\rho(k)=\sigma(l)+t$ on passing from $(i,l)$ to $(k,b)$. This is precisely the required interchange. The dimensions are those of Theorem~\ref{bounds}, so no additional free component can occur.
+\end{proof}
+
+We can count all permutations attaining the bound. Write $e(G,C)$ for the number of surjections from $G$ onto $C$, and sum over isomorphism classes of finite abelian groups of order $d$. Put
+$$b(G,H)=\sum_{|C|=d}\frac{e(G,C)e(H,C)}{|\operatorname{Aut}(C)|}.$$
+$2$ pairs of quotient maps define the same matching of fibers if and only if they differ by simultaneous composition with an automorphism of the quotient. Indeed a matching recovers both kernels from the parts containing $0$, and also the identification of the $2$ quotient groups. The action on pairs of surjections is free. This explains the denominator.
+
+\begin{samepage}
+\begin{theorem}\label{countall}
+For the Fourier matrices of $G,H$, let $d=\gcd(m,n)$, $L=mn/d^2$ and $F=L!\,d^L$. The numbers of permutations attaining the unrestricted and dephased bounds of Theorem~\ref{bounds} are respectively
+$$b(G,H) F^d,\qquad b(G,H)(dL)!\,F^{d-1}.$$
+Requiring the permutation to fix the origin divides both numbers by $dL$.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+The case $d=1$ gives all $(mn)!$ permutations on both sides. Otherwise fix a matching of quotient fibers as above. Write $I_c=\rho^{-1}(c)$ and $J_c=\sigma^{-1}(c)$. The permutation takes $I_c\times H$ onto $G\times J_c$. For each $c$ we have to implement the conjugacies in Lemma~\ref{rect}, except that in the dephased case no such requirement is made at $c=0$.
+
+Consider one of the required conjugacies, using all $s\in C$ at once. The common support components of the projections in the source are
+$$\{(i,a_0+\sigma^*\chi):\chi\in\widehat C\}$$
+and those in the target are
+$$\{(j_0+\rho^*\psi,b):\psi\in\widehat C\}.$$
+Indeed the Fourier transform of the indicator of a quotient fiber is supported on the dual subgroup and is nonzero everywhere on it. There are $L$ sets on each side, each of size $d$. Their matching gives $L!$ possibilities.
+
+Between $2$ matched sets, write $\chi\to\psi(\chi)$ for the bijection. The vectors representing the rank $1$ projections indexed by $s$ have entries proportional to $\chi(s)$ on the left and $\overline{\psi(s)}$ on the right, with $\psi$ the target coordinate. Thus $\chi(s)\psi(\chi)(s)$ must be independent of $\chi$ for every $s$. In additive notation this gives
+$$\psi(\chi)=\psi(0)-\chi .$$
+There are exactly $d$ choices. Conversely these identifications intertwine all the projections, so they suffice by the support criterion. Thus each required block contributes $L!\,d^L$. In the dephased case any bijection on the block at $0$ works because all its source and target colors are frozen. This accounts for the factor $(dL)!$.
+
+Every maximizing permutation determines its matching uniquely, by the connected components of its bipartite graph. We can therefore multiply by $b(G,H)$. Finally the origin can go to any of the $dL$ labels of the target block at $0$, equally often, by the choices of the matched set and of the translation, or by the unrestricted bijection in the frozen block.
+\end{proof}
+
+For cyclic groups the only common quotient of order $d$ is $\mathbb Z_d$ and $b(G,H)=\varphi(d)$. For $2$ copies of $\mathbb Z_3$ we obtain $54$ permutations in the unrestricted case and $108$ in the dephased case. The latter number is larger because a block of size $3$ can be permuted freely. The program \texttt{optimizers.py} recovers both numbers by running through all $9!$ permutations. Later we will prescribe the family and count the permutations again.
+
+One can read off the largest order of a common quotient by primary decomposition. If the exponents of the cyclic summands of the $2$ $p$-parts in decreasing order are $a_j,b_j$, padded by zeros, the exponent of $p$ in this largest order is
+$$\sum_j\min(a_j,b_j).$$
+Indeed a quotient induces surjections on $p^{k-1}G/p^kG$ for every $k$, and the dimensions of these spaces count the summands of exponent at least $k$. The resulting inequalities say that each exponent of the quotient is bounded by the corresponding exponent of either group. Taking coordinatewise reductions realizes the minima.
+
+For $G=\mathbb Z_4$, $H=\mathbb Z_2^2$ this gives a common quotient of order $2$, whereas $d=4$. Thus the unrestricted dimension is at least $3$ and strictly less than $10$. The corresponding dephased dimension is at least $1$ and strictly less than $6$.
+
+\begin{samepage}
+\begin{question}\label{q:common}
+If $h$ is the largest order of a common quotient of $G,H$, are the $2$ maximal dimensions over fixed monomial changes always $h(h+1)/2$ and $h(h-1)/2$?
+\end{question}
+\end{samepage}
+
+The equality theorem answers this when $h=d$. For $h<d$ the incidence count need not force rectangular colors. The projections in Lemma~\ref{freq} still give restrictions, but their ranks on a connected component may be larger than one.
+
+\section{Cyclic and elementary abelian factors}
+
+The answer to Question~\ref{q:common} is negative for both dimensions. Let us begin with a calculation at order $16$. Use $G=\mathbb Z_4$, $H=\mathbb Z_2^2$, with Fourier matrices $F_4$ and $F_2\otimes F_2$. For $i=i_0+2i_1$ put $\tau(i)=(i_1,i_0)$. We compare $2$ placements, indexed by $\delta=0,1$,
+$$P_\delta e_{i,(u_0,u_1)} =\mathrm i^{\delta i_0 u_0} e_{-u_0-2u_1,\tau(i)}.$$
+The first is a permutation. For the second we keep the permutation and change just some column phases. The entry of $ZP_\delta W$ from $(i,\tau(l))$ to $(k,\tau(i))$ is
+$$\frac14\left(1+(-1)^{l_0-k}\right) \left(1+(-1)^{l_1}\mathrm i^{\delta i_0-k}\right).$$
+All other targets give zero. In order to have a nonzero entry we need $k_0=l_0$. When $k_0=\delta i_0$ we need in addition $k_1=l_1$. Otherwise the second parenthesis never vanishes.
+
+Write the columns of the table in the order $\tau(0),\ldots,\tau(3)$. By Theorem~\ref{support} the full commuting families through $\mathbb I$ are
+$$Q^{(0)}=\begin{pmatrix}
+a&b&c&b\\
+b&d&e&d\\
+c&e&f&e\\
+b&d&e&d
+\end{pmatrix},\qquad
+Q^{(1)}=\begin{pmatrix}
+a&b&c&b\\
+b&d&b&e\\
+c&b&f&b\\
+b&e&b&g
+\end{pmatrix}.$$
+Indeed, $k=l$ is always allowed, giving the symmetry of both tables. In the first table the $2$ odd values are identified in every row. In the second, each even row identifies the odd values and each odd row identifies the even values. This makes the $8$ cells of opposite parity one class, leaving the $2$ same-parity squares free and symmetric. Dephasing fixes $a=b=c=1$ in both cases. This gives the counts $6,3$ and $7,4$. The script \texttt{optimizers.py} recovers both tables directly from the graphs. The difficult part is to exclude a better placement.
+
+The feature of this example that survives in higher order is the order in which the digits are read. In the construction below the lowest digit of the cyclic index becomes the last of the first $a$ coordinates on the elementary abelian side. The $r$ additional coordinates keep their order. The zeros in the matrix product then appear one digit at a time.
+
+We now give the general construction. We identify $\mathbb F_p$ with $\mathbb Z_p$ as an additive group and use the standard dot product for its powers. Take
+$$G=\mathbb Z_{p^a}\times\mathbb F_p^r,\qquad H=\mathbb F_p^{a+r},\qquad b=p^a,\quad R=p^r,\quad n=Rb ,$$
+where $p$ is prime, $a\ge1$ and $r\ge0$. Both groups have order $n$, and the largest common quotient has order $pR$ since it must kill $pG$. To simplify the formulas put
+$$z=R(1+a(p-1)),\qquad T=\frac{n(R+1)+pR^2(b-1)}2 .$$
+In both constructions below, dephasing removes exactly $z$ parameters.
+
+\begin{samepage}
+\begin{proposition}\label{lowerdigits}
+For the Fourier matrices of $G,H$ as above there is a fixed permutation giving $z(z+1)/2$ independent parameters, of which $z(z-1)/2$ survive dephasing. There is also a fixed monomial giving $T$ parameters, of which $T-z$ survive dephasing.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+Use tensor products of cyclic Fourier matrices, with $w_b=e^{2\pi i/b}$ and $w_p=w_b^{b/p}$. Write $i\in G$ as $(i_*,i')$ with $i_*=\sum_{s=0}^{a-1}p^s i_s$ in base $p$. Let $\tau(i)=(i_{a-1},\ldots,i_0,i')$ in $H$. For $u\in\mathbb F_p^a$, $y\in\mathbb F_p^r$ use the fixed monomial
+$$P e_{i,(u,y)}=w_b^{\sum_{j=0}^{a-1}p^j c_{ij}u_j} e_{(-\sum_{j=0}^{a-1}p^j u_j,-y),\tau(i)}.$$
+Take $c_{ij}=0$ for the permutation construction, and otherwise take $c_{ij}=i_*\bmod p^{a-1-j}$, the residue in $[0,p^{a-1-j})$. In $M=ZPW$ the column $(i,\tau(l))$ can meet only rows $(k,\tau(i))$ with $l'=k'$. The remaining factors of each such entry, apart from normalization, are
+$$\sum_{u_j=0}^{p-1}w_b^{p^j(c_{ij}-k_*)u_j}w_p^{l_s u_j}, \qquad s=a-1-j.$$
+This sum forces $l_s=k_s$ when $k_*=c_{ij}\ (p^s)$ and otherwise is nonzero. Indeed the ratio of successive terms is a $p$th root of unity precisely in the indicated congruence class. In that case the sum is zero unless the ratio is one. When the ratio is one, the digit $k_s$ must equal $l_s$ since $0\le c_{ij}<p^s$.
+
+Identify the column labels of the phase table with $G$ via $\tau$. In the permutation case the test matches $k,l$ with the same elementary coordinates and the same valuation and first nonzero digit of the cyclic coordinate, with zero in a separate class. This gives $z$ labels, so Theorem~\ref{support} allows symmetric phase tables on these labels.
+
+In the monomial case, for each cyclic value $i_*=k_*$ we have $l=k$ and may use an arbitrary symmetric table on the $R$ elementary labels. For $i_*\ne k_*$ put $v=v_p(i_*-k_*)$ and use one phase for the unordered pair of labels
+$$\{(i_*\bmod p^{v+1},i'),(k_*\bmod p^{v+1},k')\}.$$
+Indeed $l_*=k_*\ (p^{v+1})$. The number of parameters is $b\binom{R+1}2+R^2\sum_{v=0}^{a-1}p^v\binom p2=T$. Freezing the axes removes $R$ entries of the symmetric table at zero and $R(p-1)$ pairs per level, giving $T-z$.
+\end{proof}
+
+The programs \texttt{digits.py} and \texttt{tower\_check.py} evaluate the character sums and count the components, first for $a=2$ and then for several values of $a$ up to $5$. For example, at $(p,a,r)=(2,3,1)$ the $2$ dimensions increase from $36,28$ to $52,44$ when we attach the column phases.
+
+The upper bounds use a common arithmetic constraint on the colors in each column. The cyclic coordinate admits a distinguished center. The elementary coordinates may also be translated, so a purely cyclic argument would miss some possible color partitions.
+
+\begin{samepage}
+\begin{lemma}\label{lem:one-fibre}
+For each column there is a center $c\in\mathbb Z_b$ such that for every unit $u=1\ (p)$ there is a vector $v_u\in\mathbb F_p^r$ with the colors invariant under
+$$(x,y)\to(c+u(x-c),y+v_u).$$
+In the permutation case one can take $c=0$ and all $v_u=0$. The same conclusions apply after merging frozen colors.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+For column $j$ and color $C$ put $C^j=\{i:(i,j)\in C\}$ and $f_C(t)=n^{-1}\sum_{i\in C^j}\alpha(i,t)$, with $\alpha$ the standard pairing on $G$. The identity in Lemma~\ref{freq} reads $Z^*E_CZ=PWE_CW^*P^*$. On the left the entry between $(k,j)$ and $(k+t,j)$ is $f_C(t)$. On the right, write $P$ as a diagonal matrix with entries $\eta_{k,j}$ times a permutation. As $W$ involves only $p$th roots of unity and the normalizing factor, we obtain
+$$f_C(t)=\eta_{k,j}\bar\eta_{k+t,j}\,a_{C,k,t},\qquad a_{C,k,t}\in K=\mathbb Q(w_p).$$
+This holds for every $k$ with the same phases for all the colors. Take a sequence of increments with sum zero, choosing $k$ at each step to be the endpoint of the preceding step. The phases cancel, so the product of the corresponding Fourier coefficients belongs to $K$. The colors may be chosen independently along this closed walk.
+
+For a permutation each coefficient already belongs to $K$. A unit $u$ with $u=1\ (p)$ induces the Galois automorphism $w_b\to w_b^u$ fixing $K$. Hence $f_C(ut)=f_C(t)$ and Fourier inversion proves the claim with center and translations zero.
+
+Allowing column phases changes this argument. A monomial conjugation can multiply an entry by a phase ratio, so we no longer know the entry itself. Around a closed path all those ratios cancel. For an increment of order $m$, following the same increment $m$ times gives information on the $m$th power of the entry.
+
+For a general monomial, let $L$ be the subgroup of $G$ generated by the occurring increments, those with some nonzero coefficient. If the order $l$ of the projection of $L$ onto $\mathbb Z_b$ is at most $p$, all coefficients already belong to $K$. Otherwise choose an occurring $t_0$ whose cyclic coordinate generates that projection. Every occurring $t$ has order $m$ dividing $l$.
+
+For $f=f_C(t)\ne0$ and $m>1$ write $w_m=e^{2\pi i/m}$. Then $f\in\mathbb Q(w_m)$ and $f^m\in K$. We show $f\in w_m^j K$ for some $j$. For odd $p$, the automorphism $\sigma(w_m)=w_m^{1+p}$ generates the Galois group over $K$, since $v_p((1+p)^{p^s}-1)=s+1$ by the binomial expansion. Write $\sigma(f)/f=w_m^k$. Applying $\sigma$ a total of $m/p$ times gives
+$$m\,\big|\,k\,\frac{(1+p)^{\frac mp}-1}{p},$$
+so $p\mid k$, and $f/w_m^{k/p}$ is fixed. For $p=2$ the projection entries on the elementary side are rational, so $|f|$ is rational. Then $f/|f|\in\mathbb Q(w_m)$ has $m$-th power $\pm1$. The minus sign would give a primitive $2m$-th root in this field, impossible by the cyclotomic degrees.
+
+Consequently the classes of the nonzero coefficients modulo $K^\times$ define a homomorphism $\chi:L\to\mu_l/\mu_p$, where $\mu_j$ denotes the group of $j$th roots of unity. Indeed $K^\times\cap\mu_l=\mu_p$ by cyclotomic degrees, and every relation gives product $1$ modulo $K^\times$ by the closed walk property, with negative increments available by complex conjugation. Write $t'$ for the elementary part of $t$. On $L\cap(0\times\mathbb F_p^r)$ the image lies in $\mu_{p^2}/\mu_p$. Extending a linear functional from this subspace by a choice of basis gives $v\in\mathbb F_p^r$ so that
+$$\chi(t)=\left[\alpha((c,0),t)\,\exp\left(\frac{2\pi i\langle v,t'\rangle}{p^2}\right)\right]\qquad(t\in L)$$
+for an appropriate $c\in\mathbb Z_b$. Indeed the last factor is well defined modulo $\mu_p$. Choose $c$ to give the required value at $t_0$, since the entries in the corresponding cyclic Fourier row run over $\mu_l$. The elementary subgroup and $t_0$ generate $L$. Applying the automorphism $w_b\to w_b^u$ gives
+$$f_C(ut)=\alpha\left[\left((u-1)c,\frac{u-1}{p}v\right),t\right]f_C(t)$$
+for all $t$, including zero coefficients. Fourier inversion proves the assertion with $v_u=-(u-1)v/p$.
+\end{proof}
+
+\section{Upper bounds for prime powers}
+
+In Lemma~\ref{lem:one-fibre} each column can have its own center and its own translations. We must bound the total number of colors without assuming that any $2$ of these choices agree. We have one useful piece of information in the opposite direction. We can match the columns with the rows in such a way that the multiplicities of every color agree.
+
+Join row $i$ to column $b$ once for each nonzero entry of $P$ carrying a basis vector $e_{ia}$ to a multiple of some $e_{jb}$. This bipartite multigraph is regular with both sides of size $n$. It has a perfect matching by Hall's theorem~\cite{hall}, since counting edges from any set of rows gives at least as many neighbors as rows. Use this matching to index the columns by $G$, so that row $i$ and column $i$ have equal multiplicities for each color by Lemma~\ref{freq}. In the dephased case row zero is frozen, hence the column now indexed by zero is also frozen. We use this matching for monomials as well.
+
+We first dispose of the case in which there are no phases attached to the permutation.
+
+\begin{samepage}
+\begin{proposition}\label{permdigits}
+For $G=\mathbb Z_{p^a}\times\mathbb F_p^r$ and $H=\mathbb F_p^{a+r}$ put $z=p^r(1+a(p-1))$. Every fixed column permutation gives dimension at most $z(z+1)/2$ for arbitrary tables and $z(z-1)/2$ for dephased tables.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+With zero center and translations, Lemma~\ref{lem:one-fibre} partitions the rows into $z$ classes of identical rows. In fact a nonzero cyclic coordinate is specified up to this action by its valuation and first nonzero digit. For each elementary coordinate we thus have $1+a(p-1)$ classes. Thus columns in each corresponding class have the same color multiplicities. Count an incidence when a color occurs in the columns of a class. There are at most $z^2$ incidences since each column uses at most $z$ colors. A color incident to a single class is confined to its diagonal square and occupies that whole square by the matching and identity of the rows. Thus there are at most $z$ such colors, giving the first bound. More explicitly, writing $q$ for the number of colors, the number of incidences is at least $2q-z$, hence $2q-z\le z^2$. For dephasing the singleton class of zero is unavailable and each remaining column has at most $z-1$ free colors. The same argument with $z-1$ proves the second bound.
+\end{proof}
+
+In the monomial case rows that agree on one column need no longer agree on a second one. We will count the cells occupied by each color with weights depending on how much the cyclic coordinate can vary. The weights also allow us to compare the cost of dephasing at different centers.
+
+\begin{samepage}
+\begin{theorem}\label{thm:digit-max}
+Let $p$ be prime, $a\ge1$, $r\ge0$ and
+$$G=\mathbb Z_{p^a}\times\mathbb F_p^r,\quad H=\mathbb F_p^{a+r},\quad b=p^a,\quad R=p^r,\quad n=Rb,\quad z=R(1+a(p-1)).$$
+For the $2$ Fourier matrices, the sharp dimensions for unrestricted and dephased parameter tables, respectively, are
+$$\begin{array}{c|cc}
+ &\text{Unrestricted}&\text{Dephased}\\
+\midrule
+\text{Fixed permutation}&\frac{z(z+1)}2&\frac{z(z-1)}2\\[4pt]
+\text{Fixed monomial}&T&T-z
+\end{array}
+\qquad T=\frac{n(R+1)+pR^2(b-1)}2.$$
+In each case a single change of columns is used for the whole family.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+By Propositions~\ref{lowerdigits} and \ref{permdigits} it remains to prove the upper bounds for monomials. We continue to use the matching above.
+
+\smallskip
+\noindent\emph{The weight of a color.} Let $B_s$ be the subgroup of $\mathbb Z_b$ of size $s$, where the scales $s$ run over powers of $p$ dividing $b$. Put $d(0)=1$ and $d(x)=s$ for $x\in B_{ps}-B_s$, $s=1,p,\ldots,b/p$. In a column centered at $c$ the orbit of $(x,y)$ under the maps of the lemma projects onto $x+B_s$ for $s=d(x-c)$, since the multipliers are all units congruent to one modulo $p$. For example, when $b=8$ and $c=0$ the scale is $1$ at $0,4$, then $2$ at $2,6$, and $4$ at the $4$ odd residues. Translating the center translates this list.
+
+Count only free colors, meaning all colors in the unrestricted case. Give each free cell weight $1/s^2$ at this scale, except that in a column with a nonzero elementary translation we give the cells at scale one weight $1/p$. Indeed in such a column even a scale-one orbit has at least $p$ elements. Give each free diagonal cell a bonus of one.
+
+We first show each free color receives at least $2$ units. Write $s$ for the largest scale it uses and $V$ for the set of occupied columns, also its set of occupied rows by the matching. Each occupied column contributes at least $1/s$. Since $|V|\ge s$, this suffices if a diagonal cell occurs or $|V|\ge2s$. Otherwise $s>1$ and all orbits of scale $s$ project onto the same coset of $B_s$, because $2$ distinct cosets would require at least $2s$ rows. At least $2s-|V|$ cyclic coordinates of that coset occur with only one elementary coordinate in $V$. Those rows belong to every scale-$s$ orbit of the color. The columns bearing their labels therefore cannot use scale $s$, since the diagonal is avoided. Each contributes at least $p/s$, so the total is at least $|V|/s+(2s-|V|)(p-1)/s\ge2$.
+
+The total available weight per column including the bonus is at most
+$$U=1+R\left(1+\sum_{s=1,p,\ldots,\frac bp}\frac{p-1}{s}\right)=1+R\left(1+p-\frac pb\right).$$
+In a column with a nonzero translation this capacity is reduced by $R(p-1)$. Thus the unrestricted dimension is at most $nU/2=T$.
+
+\smallskip
+\noindent\emph{The loss on the axes.} To obtain the second bound we must save $2z$ units of weight. A column-by-column minimum is too crude. A cell frozen in one column also counts in a row, and we know how to use this second occurrence. Write $F_i$ for the frozen rows in column $i$. We have $(0,0)\in F_i$, $F_0=G$, and row $i$ has $|F_i|$ frozen entries. Put
+$$\lambda_{(x,y)}=\frac{\mathbf{1}_{y=0}}{p\,d(x)^2}.$$
+Think of $\lambda_j-\lambda_i$ as a correction to the cost of freezing cell $(j,i)$. The number of appearances of each index as a row equals its number of appearances as a column, so the corrections cancel. In formulas, $\sum_i\sum_{j\in F_i}(\lambda_j-\lambda_i)=0$. Consequently we may measure the loss relative to $U$ in column $i$ by its capacity reduction plus the sum over $j\in F_i$ of
+$$w_c(j)+\lambda_j-\lambda_i+\mathbf{1}_{j=i},$$
+where $w_c$ is the cell weight above. We compare with the following reference pattern, with center $c=i_*$ and zero translations. For $i=(i_*,i')$ put $h=d(i_*)$. Freeze $B_h\times\{0\}$, and if $i'=0$ also freeze every $(x,y)$ with $d(x)>h$. In column zero freeze everything. This pattern is symmetric: it consists of all cells on the $2$ axes and those unordered pairs for which the member of smaller scale has elementary coordinate zero.
+
+Here and below the smaller scale means a strictly smaller one. Indeed, for $h>1$ the elements in $B_h$ are exactly those with scale less than $h$, whereas $B_1$ consists just of zero. Our aim is to show that in every column the corrected loss is at least that of this pattern. The frozen cells in an actual column form a union of orbits by Lemma~\ref{lem:one-fibre}.
+
+\smallskip
+\noindent\emph{Columns with nonzero elementary coordinate.} Column zero has fixed loss independent of the center. Consider first $i'\ne0$. Here $\lambda_i=0$. Without translations the compulsory orbit of zero is $B_e\times\{0\}$, $e=d(c)$. Its cost is
+$$\frac1e+\sum_{x\in B_e}\lambda_{(x,0)}=1+\frac1p,$$
+the reference value, since $\sum_{s<e}(p-1)/s=p(1-1/e)$. With a nonzero translation the capacity reduction alone is at least $p(p-1)$, which suffices.
+
+\smallskip
+\noindent\emph{Columns with elementary coordinate zero.} Now let $i'=0$, $i_*\ne0$. Write
+$$J(h)=\sum_{s>h}(p-1)s\left(s^{-2}-\frac{1}{ph^2}\right)$$
+where the last scale is $b/p$. This is the sum of the negative terms of $w_c-\lambda_i$ on one elementary slice, independently of the center. It is unchanged by the reduced weight at scale one. The reference loss is
+$$R J(h)+1+\frac1p-\frac1b,$$
+since the compulsory $B_h$ contributes $1+1/p-1/(ph)$ and the outer scales add potential $\sum_{s>h}(p-1)/(ps)=1/(ph)-1/b$. With a nonzero translation the loss is at least $R J(h)+R(p-1)$, which suffices. In a column with zero translations the nonzero elementary slices cost at least $J(h)$ each. It remains to compare the slice $y=0$.
+
+There are $2$ possibilities according to whether the orbit of zero has grown beyond the subgroup $B_h$. On this slice the reference summands outside $B_{ph}$ are nonpositive, since for $d(x)=s>h$ they equal $(1+1/p)/s^2-1/(ph^2)$. If $e=d(c)\le h$, the weights there are unchanged and each summand in $B_{ph}$ is at least zero. The compulsory $B_e$ costs at least $1+1/p-e/(ph^2)$, which is at least the reference contribution of $B_h$. This proves the comparison for $e\le h$.
+
+For $e>h$ the full orbit $B_e$ of zero is frozen. On this set the reference weight before the potential is $1/h+\sum_{h<s<e}(p-1)/s=2/h-p/e$. The new weight there is $1/e+1$ including the diagonal. The added potential on $B_{ph}-B_h$ is zero. Outside $B_e$ the reference summands are nonpositive and the weights are no smaller because $d(x-c)\le d(x)$ there. Thus we have gained at least $1+(p+1)/e-2/h$ on the whole slice. This suffices if $h\ge p$ or $e=ph$. In the remaining case $h=1$, $e\ge p^2$, use the $p^2$ indices $x\in c+B_{p^2}$, all outside $B_e$. Their reference summands are $e^{-2}+(e^{-2}-1)/p$, with $(e^{-2}-1)/p\le-p^{-2}$. Their new weights are at least $p^{-2}$, so even if an index is omitted the gain is at least $p^{-2}-e^{-2}$ per index. The total gain $1-p^2/e^2$ covers the remaining deficit $1-(p+1)/e$. This proves the comparison.
+
+\smallskip
+\noindent\emph{Summing the losses.} Finally the symmetry of the reference pattern cancels all potentials. Its ordinary loss is
+$$U+(R-1)(1+a(p-1))+\sum_{h=1,p,\ldots,\frac bp}(p-1)h\left(\frac1h+R\sum_{s>h}\frac{p-1}{s}\right),$$
+where the contribution from the nonzero elementary slices is $(R-1)\sum_{x\in\mathbb Z_b}1/d(x)=(R-1)(1+a(p-1))$. Using $\sum_{s>h}(p-1)/s=1/h-p/b$ the total is $2z$. Subtracting from $nU$ proves the bound $T-z$. In particular for $r=0$ we have $z=1+a(p-1)$ and $T=n+p(n-1)/2$.
+\end{proof}
+
+The comparison of the losses can be checked separately. For instance, for $(p,a,r)=(2,3,1)$ the program \texttt{axis\_check.py} makes $256$ column comparisons using rational arithmetic and obtains a minimum total loss of $16=2z$.
+
+In order $16$ we also tested the following changes of columns, with the last index $i$ written in binary,
+$$P e_{i,(u,v)}=\mathrm i^{c_i u} e_{\rho_i(2u+v),i}, \qquad \rho_i\in S_4,\quad c_i\in\{0,1\}.$$
+There are $48$ choices for each $i$. Of the $48^4=5308416$ possibilities, exactly $1024$ attain both dimensions $7$ and $4$. The program \texttt{placements.cu} counts all of them. The program \texttt{block\_cpu.py} groups the $48$ choices by their $6$ distinct supports and recovers the same counts with multiplicities. This search covers a restricted class. Theorem~\ref{thm:digit-max} gives optimality over all monomials.
+
+There is also a $2$-sided estimate for a general abelian $p$-group $G=\prod_j\mathbb Z_{p^{a_j}}$ against the elementary abelian group of the same size. For pure permutations put
+$$z_-=\prod_j(1+a_j(p-1)),\qquad z_+=1+\sum_{s\ge1}\frac{|\{x\in G:\operatorname{ord}(x)=p^s\}|}{p^{s-1}}.$$
+The $2$ maxima lie between $z_-(z_-\pm1)/2$ and $z_+(z_+\pm1)/2$ with the corresponding signs. For the lower bounds apply the digit permutation separately to each cyclic factor, then take symmetric tables on the product of the resulting labels. For the upper bounds the Fourier coefficients of each column color are in $\mathbb Q(w_p)$, just as in Lemma~\ref{lem:one-fibre}. Thus all rows in an orbit of scalar multiplication by units congruent to one modulo $p$ are identical. There are $z_+$ orbits, since the orbit of an element of order $p^s$ has $p^{s-1}$ members. The same matching and incidence argument gives the upper bounds.
+
+\subsection*{Removing ineffective factors}
+
+The support method reduces the unrestricted optimization problem for any $2$ finite abelian groups to one in which both exponents divide the common divisor of the original orders. The same holds with the axes frozen.
+
+For example, for the pair $F_{12},F_{18}$ the reduction gives $F_6,F_6$. The quotient map in each factor simply reads the index modulo $6$. The assertion is that the additional coordinates can neither supply a new independent phase nor prevent a choice made in the smaller problem.
+
+\begin{samepage}
+\begin{theorem}\label{reducegroups}
+Put $d=\gcd(|G|,|H|)$ and set
+$$G'=G/dG,\qquad H'=H/dH.$$
+For the Fourier matrices of $G,H$ the maximal dimensions are unchanged on replacing the groups by $G',H'$, both for fixed permutations and for fixed monomial changes, with or without dephasing.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Consider any partition of the cells into colors, allowing arbitrary mergers of components of the graph of $ZPW$. Recall that $W=I_m\otimes(B/\sqrt n)$ and $Z=(A/\sqrt m)\otimes I_n$ for $A=F_G$, $B=F_H$ of orders $m,n$. This partition is admissible if there is a change of columns carrying the projections $W E_S W^*$ to $Z^*E_S Z$ simultaneously for every color $S$. On the left this is a direct sum over rows $i$ of the Fourier projections for the sets $S_i\subset H$, and on the right a direct sum over columns $b$ of the projections for $S^b\subset G$.
+
+Within each row or column form the common support graph of all those projections, as in Section 6. Its components are cosets of a subgroup, which can now depend on the row or column. A change of columns identifies the $2$ graphs. Thus the cardinality of each component divides both orders, hence divides $d$. In each column the Fourier support of every color indicator is therefore contained in $G[d]=\{x:dx=0\}$. These characters are trivial on $dG$. The same argument applies to the rows. Thus the coloring is pulled back from a coloring of $G'\times H'$.
+
+For any pulled back coloring, each Fourier projection on $G$ is, after a common permutation, a direct sum of $|dG|$ copies of the corresponding projection on $G'$. Indeed restrict the Fourier coordinates to one coset of $G[d]$, using the identification of $G[d]$ with the dual of $G'$. The entries involve only differences of coordinates, and summing over the fibers cancels the extra factor $|dG|$ in the normalization. We may label the characters of the quotient using any symmetric Fourier matrix of that group. The argument for $H$ is identical. On the right there are also $|dH|$ repeats from the column labels, and on the left $|dG|$ repeats from the row labels. Thus both systems of projections are enlarged by the same factor $|dG|\,|dH|$.
+
+A simultaneous permutation or monomial conjugacy exists precisely when the multiplicities of each type of connected component agree on the $2$ sides. Here a type means the restricted tuple of projections up to the specified conjugacy, keeping all the color names. Necessity follows from preservation of the common support graph, and sufficiency by matching components of the same type. The common repetition factor therefore cancels. This proves admissibility in both directions. Pullback preserves the number of colors and exactly which of them meet the axes. Taking maxima proves the assertion.
+\end{proof}
+
+\subsection*{2 cyclic coordinates of order 4}
+
+For $G=\mathbb Z_4^2$ the preceding estimates give $z_-=9$ and $z_+=10$, so the unrestricted permutation maximum lies between $45$ and $55$. We can now determine it. The improvement over the separate digit constructions is small but strict.
+
+\begin{samepage}
+\begin{theorem}\label{twocyclic}
+For the Fourier matrices of $\mathbb Z_4^2$ and $\mathbb F_2^4$ the sharp dimensions for fixed permutations are $46$ and $37$ for unrestricted and dephased tables, respectively. The same holds on adjoining arbitrary odd order abelian factors of relatively prime orders to the $2$ groups.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Use the usual dot products. Write $k=a+2b$ and $g=x+2y$ in the first group, with binary vectors of length $2$ and the usual representatives of their digits. The $10$ orbits under inversion are $4$ singleton labels with $a=0$, and for each $a\ne0$ $2$ labels of size $2$, given by $b$ modulo $\langle a\rangle$. Call the latter $2$ labels partners. All the rows within a label have identical colors because the Fourier projection entries are rational on the elementary side, so the column indicators are invariant under inversion. As before we use the matching of rows and columns.
+
+We claim that in each column, for at least one nonzero $a$, neither partner is a color by itself within that column. Suppose otherwise, and choose a separate label for each of the $3$ values of $a$. Its rank-$2$ projection, on the coordinates $g$, has entries
+$$\frac18\operatorname{Re}\left(i^{\langle k,g'-g\rangle}\right).$$
+Its graph joins any $2$ points whose low digits differ by a vector perpendicular to $a$ over $\mathbb F_2$. Already $2$ different choices give a connected union. Thus all $16$ coordinates of the column are identified by the permutation with one entire row on the elementary side. All $3$ projections are transformed by the same bijection of the $16$ points.
+
+The range of each projection is consequently spanned by $2$ Walsh characters pulled back by this bijection. Each is a sign function in the span of $i^{\langle k,g\rangle}$ and its conjugate. Since
+$$i^{\langle k,g\rangle}=i^{[\langle a,x\rangle]_2}(-1)^{\langle a,y\rangle+\langle b,x\rangle+a_1a_2 x_1x_2},$$
+where $[\,]_2$ denotes the low bit, each such sign function has the form
+$$(-1)^{\langle a,y\rangle+\langle b,x\rangle+a_1a_2 x_1x_2+\lambda \langle a,x\rangle+\mu},\qquad \lambda,\mu\in\mathbb F_2.$$
+Indeed after removing the common sign only the $2$ possible low bits remain. Orthogonality forces opposite choices of $\lambda$ for the $2$ characters. Their products therefore supply the $3$ linear signs in $x$ up to constants. Multiplying one character for each of the $3$ values of $a$ cancels the $y$ terms and leaves $(-1)^{x_1x_2}$ up to a linear sign and a constant. The pulled back Walsh group would then contain, up to sign, a nonconstant function of nonzero mean. This is impossible and proves the claim.
+
+For the upper bound let $n=10$ or $9$ according as we allow all colors or freeze the axes. In the second case omit the singleton label of zero. All columns indexed by members of a given label have the same color multiplicities by matching. Choose one representative column per label. Each has at most $n-1$ free colors by the claim. Indeed even after omitting zero the $2$ partners in the claim must either merge with other labels or be frozen. If exactly $n-1$ free colors occur, the only possible loss is the merging of these $2$ partners together. In this case mark the column with the name of the merged color. Let $m$ count marked columns and $I$ count incidences of free colors with representative columns. Then
+$$I\le n(n-2)+m,$$
+since each unmarked column contributes at most $n-2$ incidences.
+
+For each free color let $V$ be the set of labels at which it occurs, the same on rows and columns by matching. A color with $|V|=1$ occupies the whole corresponding diagonal square, by identity of the rows and equal multiplicities of the columns in a label. Write $t$ for the number of these colors. A mark at a column belonging to its own merged pair precludes such a diagonal color at that label. Thus there are at most $n-t$ such marks.
+
+For a color with $k=|V|\ge2$, count the other marks having its name. Each lies outside the partner pair it merges, and that pair lies in $V$. If $V$ contains just one partner pair this allows at most $k-2$ marks. If $V$ contains $2$ or more pairs, an excess of $e>0$ above $k-2$ uses at least $2+e$ marked labels among the $6$ labels having partners, since at least $4$ of those labels belong to $V$. The excess per color is at most $2$. Over all colors the total excess is therefore at most $2$, since each column receives at most one mark. Consequently
+$$m\le n-t+\sum_{|V|\ge2}(|V|-2)+2=n+I-2s+2,$$
+where $s$ is the number of free colors. Substitution yields $2s\le n(n-1)+2$, giving the $2$ claimed upper bounds.
+
+To attain them index the elementary group by $\tau(a+2b)=(a,b)$. Choose for each $i$ one nonzero binary vector $d_i$ to indicate the partners to merge. There exists $v_i\in\mathbb F_2^2$ with
+$$a_1a_2+\langle a,v_i\rangle=\mathbf{1}_{\{a=d_i\}}\qquad(a\in\mathbb F_2^2).$$
+Indeed the difference between the quadratic and the desired indicator is linear, since the $2$ functions have equal parity on the $3$ nonzero points. Use the permutation
+$$P e_{i,(y+v_i x_1x_2,x)}=e_{-x-2y,\tau(i)}.$$
+The entry of $M$ from $(i,\tau(l))$ to $(k,\tau(i))$ sums the product of the conjugate of the displayed character at $g$ with the Walsh character indexed by $\tau(l)$. The sum over $y$ forces $k,l$ to have the same low digit $a$. Unless $a=d_i$ the remaining quadratic signs cancel and the dependence apart from the high-digit character is a function of $\langle a,x\rangle$ only. Thus $k,l$ belong to the same inversion label. For $a=d_i$ we allow both partners.
+
+Start with independent symmetric entries on the $10$ labels. Choose $2$ different partner pairs $A,B$. At the labels in $A$ merge $B$, and at every other label merge $A$. These requirements on symmetric entries give admissible parameters by the support test. The $4$ entries between $A$ and $B$ become one, and each of the $6$ remaining labels loses one entry through its merger of $A$. The unrestricted count is $55-3-6=46$. After deleting the zero label the count is $45-3-5=37$. The program \texttt{twofour.py} checks the $2$ component counts directly. Finally Theorem~\ref{reducegroups} also gives the odd extensions stated in the theorem, since the common divisor stays $16$ and both odd parts disappear.
+\end{proof}
+
+\section{Dephasing and winding numbers}
+
+For a compact space $X$ the equivalence relation of \cite{families} has the form
+$$(K_x)_{uv}=a_u(x)b_v(x)(H_x)_{\lambda(u),\mu(v)}.$$
+The permutations are fixed but the phases can vary continuously with $x$. Prescribing dephased output removes this extra freedom.
+
+For a matrix $C$ of phases write
+$$D_{rc}(C)_{uv}=\frac{C_{uv}C_{rc}}{C_{uc}C_{rv}}.$$
+This is the unique matrix with row $r$ and column $c$ equal to $1$ obtained from $C$ by row and column phases. In particular it is unchanged if we first multiply rows and columns by arbitrary phases.
+
+\begin{samepage}
+\begin{proposition}
+Suppose a family of Fourier products with dephased parameters has an equivalent family in the sense of \cite{families} consisting of dephased, pairwise commuting matrices. Then the original parameter set lies in a translate of a torus of dimension at most $d(d-1)/2$. Equality requires a common quotient of order $d$.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+The output dephasing fixes one row $(i_0,a_0)$ and one column $(j_0,b_0)$ in the original coordinates, independently of the parameter. All the inserted phases cancel upon dephasing. The remaining entries, before the fixed permutations, are
+$$\alpha(i-i_0,j-j_0)\beta(a-a_0,b-b_0) \frac{Q_{ib}Q_{i_0b_0}}{Q_{ib_0}Q_{i_0b}}.$$
+Translate all $4$ indices to put their origins at the chosen entries. The quotient in the formula gives a new dephased phase table in the translated coordinates. This is a torus automorphism of the dephased parameters. Its inverse translates back and dephases at the original origins, since only row and column functions were removed. All remaining permutations are fixed and can be put on one side by conjugation. Apply Theorems~\ref{bounds} and \ref{necessity} and pull back the resulting torus.
+\end{proof}
+
+For the construction in Section 5 the matched pairs can be chosen to match the $2$ origins, using zero as the coset representative of zero on each side. Thus the bounds with dephased output are sharp whenever an order $d$ common quotient exists. In particular for the full dephased product, allowing continuous phases while requiring dephased output gives exactly the same obstruction as Corollary~\ref{full}.
+
+With arbitrary output phases the following reformulation keeps track of continuity.
+
+\begin{samepage}
+\begin{proposition}
+Fix a unitary $V$ of size $N$. A labeled continuous Hadamard family $(H_x)_{x\in X}$ can be continuously rephased to one diagonalized by $V$ exactly when there exist continuous $z_j:X\to\mathbb T$ for which
+$$(C_x)_{uv}=\sqrt N\sum_j V_{uj}\bar V_{vj}z_j(x)$$
+has unimodular entries and $D_{00}(C_x)=D_{00}(H_x)$ for every $x$.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+For a simultaneous diagonalization, the diagonal entries of $V^*C_xV/\sqrt N$ are continuous and give the required phases. Conversely the equality of the $2$ dephasings says that the entrywise quotient $R=C/H$ satisfies
+$$R_{uv}=\frac{R_{u0}R_{0v}}{R_{00}}.$$
+Thus $C$ is obtained by continuous row and column phases, and all its members are diagonal in the chosen basis.
+\end{proof}
+
+The condition on the entries of $C$ is a system of equations in the phase ratios $z_j\bar z_k$. Its solutions need not have the affine form considered in Section 1. Even the following special case seems worth separating from the fixed permutation problem.
+
+\begin{samepage}
+\begin{question}\label{q:moving}
+Can the entire $4$-parameter dephased family $F_3\otimes_Q F_3$ be made commuting by fixed permutations and continuous row and column phases, if the output need not be dephased?
+\end{question}
+\end{samepage}
+
+The upper bound for dephased output is $3$, and the construction of Section 2 with $\varepsilon=-1$ realizes it. A positive answer would therefore have to use the extra freedom of the moving row or column phases.
+
+There is a useful invariant for this problem. Multiply all the entries in one row and divide by the product of those in the corresponding column. This calculation uses the identification of rows and columns which is needed for matrix multiplication.
+
+For a differentiable family the logarithmic derivative of this quotient is a difference of $2$ diagonal entries, one from $K'K^*$ and the other from $K^*K'$. Simultaneous diagonalization makes it zero. The point of the next lemma is that we can use this observation even when we are given only continuous changes of phase.
+
+\begin{samepage}
+\begin{lemma}\label{lem:rowcolwinding}
+On any set of pairwise commuting complex Hadamard matrices of order $N$ each of the functions
+$$\rho_u(K)=\frac{\prod_w K_{uw}}{\prod_w K_{wu}}$$
+has finite image. In particular it is constant on every connected family. Suppose a loop $H$ can be made commuting by continuous single-valued row and column phases. Then the winding numbers of all $\rho_u(H)$ agree modulo $N$.
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+Choose a simultaneous diagonalizing unitary $V$. The set of all Hadamard matrices diagonalized by $V$ is real algebraic. The cell decomposition theorem in Coste \cite{coste} gives a finite partition into connected $C^1$ cells. Along a differentiable path $K$ in any of these cells, the matrices $K'$ and $K^*$ are diagonalized by the same $V$. Reading the diagonal entries of $K'K^*=K^*K'$ gives
+$$\sum_w\frac{K'_{uw}}{K_{uw}}=\sum_w\frac{K'_{wu}}{K_{wu}}.$$
+Thus $\rho_u$ has zero differential on each cell and is constant there. This proves the first assertion without any regularity hypothesis on the initial set.
+
+Now write $K_{uw}=x_u H_{uw} y_w$ and $s_u=x_u/y_u$. Then
+$$\rho_u(K)=\rho_u(H)\,\frac{s_u^N}{\prod_w s_w}.$$
+Dividing this identity by the one for $v$ and taking winding numbers gives the result.
+\end{proof}
+
+We can now answer Question~\ref{q:moving} for arbitrary factors. Here and below a representative is obtained by fixed permutations and continuous row and column phases.
+
+\begin{samepage}
+\begin{theorem}\label{thm:fullmoving}
+Let $A,B$ be complex Hadamard matrices of orders $m,n\ge2$. The family $A\otimes_Q B$ over the entire dephased parameter torus admits pairwise commuting representatives by fixed permutations and continuous row and column phases if and only if $m=n=2$. The output need not be dephased.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+After the $2$ fixed permutations, let $R_i$ be the set of $n$ row labels with first index $i$, and $C_b$ the set of $m$ column labels with second index $b$. Both partitions are on the same set of $mn$ labels. Let $Q_{ib}$ run once around the circle, holding all other entries fixed, for any $i,b\ne0$. The lemma says that
+$$f(u)=\frac{\mathbf{1}_{C_b}(u)}{m}-\frac{\mathbf{1}_{R_i}(u)}{n}$$
+has integral pairwise differences. Unless $m=n=2$, its oscillation is at most $1/m+1/n<1$. It must therefore be constant, and its sum is zero. This forces $m=n$ and $R_i=C_b$. With $m=n\ge3$, fixing $i$ and using $2$ different nonzero $b$ gives a contradiction. For $m=n=2$ the construction in Corollary~\ref{full} works.
+\end{proof}
+
+For $m=n=3$ the program \texttt{moving.py} tests all $9!$ identifications. At most $2$ of the $4$ coordinate loops pass the test for any one identification.
+
+How much of the obstruction can be removed by passing to a cover? Fix the $2$ permutations and join $i$ to $b$ when $R_i\cap C_b\ne\emptyset$. Let $k$ count the connected components of this bipartite graph. A component with row and column sets $I,J$ satisfies $n|I|=m|J|$, so $k\le d=\gcd(m,n)$.
+
+We first ask only that continuous rephasing make every ratio $\rho_u$ constant in the parameter. Commutation implies this condition on a connected parameter space, by Lemma~\ref{lem:rowcolwinding}. We will see below why the converse fails in general.
+
+\begin{samepage}
+\begin{theorem}\label{thm:windingindex}
+For complex Hadamard matrices $A,B$ of orders $m,n\ge2$ and the fixed permutations above, the least degree of a connected cover of the full dephased parameter torus on which all the product ratios can be made constant is
+$$\frac{n^{m-1}m^{n-1}}{d^k}.$$
+Every connected finite cover admitting commuting representatives with these permutations has degree divisible by this number.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Put $N=mn$ and denote the original ratios by $\rho_u$. Row and column phases $x_u,y_u$ change them to
+$$\rho_u\,\frac{s_u^N}{\prod_v s_v},\qquad s_u=\frac{x_u}{y_u}.$$
+Thus, fixing one label $v$, we need continuous $N$th roots of $\rho_v/\rho_u$ for all $u$. They suffice, since using them as row phases makes all ratios equal, and their product is $1$. Their common value is then constant by connectedness.
+
+A loop has an integer winding table $K$ with zero axes. Write $a_i=\sum_b K_{ib}$ and $c_b=\sum_i K_{ib}$. At $u\in R_i\cap C_b$ the winding of $\rho_u$ is $ma_i-nc_b$. Hence the roots exist precisely when all loops on the cover map into the kernel of
+$$K\to \left(\frac{a_i}{n}-\frac{c_b}{m}\right)_{i\sim b} \quad\text{in }(\mathbb R/\mathbb Z)^{\{\text{edges}\}}\big/\{\text{constant vectors}\}.$$
+Indeed, by the lifting criterion of Hatcher \cite{hatcher} applied to $z\to z^N$, a root chosen at a base point extends continuously exactly when every loop has winding divisible by $N$ for the corresponding quotient. The kernel lattice itself defines a connected cover, by dividing the universal covering space by this lattice. Its index is the order of the image.
+
+First take the row sums modulo $n$ and column sums modulo $m$, omitting $a_0=c_0=0$. The possible lists form the group
+$$L=\left\{(a,c)\in\mathbb Z_n^{m-1}\times\mathbb Z_m^{n-1}: \sum_i a_i=\sum_b c_b\ (d)\right\}.$$
+Indeed the congruence allows integer lifts with equal totals by B\'ezout, and any such margins are realized by filling the last interior row and column. Thus $|L|=n^{m-1}m^{n-1}/d$.
+
+In the kernel on $L$, the values $a_i/n$ and $c_b/m$ in $\mathbb R/\mathbb Z$ are constant on the $2$ sides of each component $j$, say $A_j,B_j$, with $A_j-B_j=t$ independent of $j$. Write $j_0,j_1$ for the components of row $0$ and column $0$. Since $A_{j_0}=B_{j_1}=0$, both $nt$ and $mt$ vanish. Hence all $A_j,B_j$ are killed by $d$. Choose the $A_j$ freely in this subgroup except for $A_{j_0}=0$, and put $B_j=A_j-A_{j_1}$. The totals agree modulo $d$, since using rational representatives with this same difference gives
+$$\sum_j\big(n|I_j|A_j-m|J_j|B_j\big)=mnA_{j_1}\in d\mathbb Z .$$
+The kernel on $L$ thus has order $d^{k-1}$. Dividing $|L|$ by this order gives the index.
+\end{proof}
+
+For equal sizes $m=n$ and matched blocks, so that $k=m$, the degree is $m^{m-2}$. In particular the product ratios alone detect a factor of $3$ in order $9$. The script \texttt{winding.py} recovers the indices $27,9,3$ for $k=1,2,3$ in this example by generating the finite image from the $4$ coordinate loops. The same calculation controls the dimension on the original torus.
+
+\begin{samepage}
+
+\begin{proposition}
+With these permutations the largest dimension of a translated connected subtorus of the dephased parameter torus on which the product ratios can be made constant is
+$$\begin{cases}
+(m-2)(n-2)+k-1 &\text{if }d>1,\\
+(m-1)(n-1)-\max(m-1,n-1)&\text{if }d=1.
+\end{cases}$$
+This bounds the dimension for commuting representatives. For $A=B=F_3$ the maximum for commutation over all permutations is $3$.
+\end{proposition}
+
+\end{samepage}
+
+\begin{proof}
+Let $W$ be the finite image in the proof above and $D=(m-1)(n-1)$. Applying the Smith normal form to the inclusion of the kernel lattice in $\mathbb Z^D$, as in Stanley \cite{smith}, we obtain a basis of the kernel lattice of the form $h_je_j$, where the $e_j$ form an integral basis of $\mathbb Z^D$ and $h_j$ divides $h_{j+1}$. The largest rank of a primitive sublattice in the kernel is the number of $h_j=1$. Indeed the corresponding $e_j$ work, and reduction modulo any prime dividing the first $h_j>1$ proves the upper bound. These primitive sublattices are precisely the winding lattices of connected subtori. Thus we must subtract $\max_p\dim_{\mathbb Z_p}(W/pW)$ from $D$.
+
+For $p\mid d$, the $p$-primary part of $L$ has one coordinate determined by the others. In the congruence defining $L$ eliminate a coordinate whose modulus has the same $p$-adic valuation as $d$. Thus $L/pL$ has dimension $m+n-3$. The kernel on $L$ contributes exactly $k-1$ dimensions modulo $p$. Indeed, writing $A_j=l_j/d$, the row and column sums in component $j$ are
+$$\frac nd l_j,\qquad \frac md(l_j-l_{j_1})$$
+in their respective residue groups. At least one multiplier is invertible modulo $p$, and either list then recovers the $k-1$ free residues since $l_{j_0}=0$. This gives $\dim_{\mathbb Z_p}(W/pW)=m+n-k-2$.
+
+A prime dividing only $n$ contributes $m-1$, and one dividing only $m$ contributes $n-1$. When $d>1$ neither can exceed the value for a common prime divisor, since in the first case $k\le d<n$ and in the second $k\le d<m$. This proves both formulas. For $m=n=3$ we obtain at most $3$, attained by the dephased symmetric tables of Section~2.
+\end{proof}
+
+For $m=2$ the formula has a simple consequence. When $n$ is odd, even a circle subgroup is excluded. When $n$ is even the upper bound is at most $1$, and the Fourier matrices attain $1$ by the construction with a common quotient of order $2$. Indeed any finite abelian group of even order has such a quotient.
+
+The dimension bound uses the winding lattice of an embedded torus. An open patch can have no nontrivial winding at all.
+
+\section{The cube root in order 9}
+
+The distinction between local and global changes of phase is essential. The entire $4$-parameter family in Question~\ref{q:moving} can be made commuting locally. We determine exactly which parameter spaces allow a global choice.
+
+For the identity permutation and a dephased table the expression below reduces to $Q_{12}/Q_{21}$. Near any fixed table we can choose arguments for both entries and divide their difference by $3$. On a loop where $Q_{12}$ goes once around the circle and $Q_{21}$ stays fixed, this choice comes back multiplied by a primitive cube root of unity.
+
+\begin{samepage}
+\begin{theorem}\label{thm:cuberoot}
+Let $A,B$ be complex Hadamard matrices of order $3$ and let $Q:X\to\mathbb T^{3\times3}$ be a continuous family of phase tables. Pairwise commuting representatives of $A\otimes_Q B$ can be chosen by fixed permutations and continuous row and column phases if and only if, for some permutation $\tau$ of $\mathbb Z_3$, the function
+$$J_\tau(Q)=\prod_{i\in\mathbb Z_3} \frac{Q_{i,\tau(i+1)}}{Q_{i,\tau(i-1)}}$$
+has a continuous cube root on $X$. In particular a connected $3$-sheeted cover of the full dephased parameter torus suffices, and every connected finite cover permitting such a choice has degree divisible by $3$.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+
+By Lemma~\ref{lem:rowcolwinding}, for a commuting choice of representatives every $\rho_u$ takes only finitely many values. To eliminate the common phase factors we will compare $2$ of these ratios.
+
+After the fixed permutations let $R_i$ consist of the $3$ row labels of first index $i$ and $C_b$ of the $3$ column labels of second index $b$. Their bipartite graph, counted with multiplicities, is $3$-regular on both sides. A perfect matching exists by Hall's theorem~\cite{hall}, since the edges leaving any set of row vertices require at least as many column vertices. Write this matching as $i\to\tau(i)$, and choose $u_i\in R_i\cap C_{\tau(i)}$ for $i=0,1$. Set $q_{ij}=Q_{i,\tau(j)}$,
+$$a_i=\prod_j q_{ij},\qquad c_i=\prod_j q_{ji}, \qquad L_i=\frac{q_{i,i+1}}{q_{i+1,i}}.$$
+Thus $c_i/a_i=L_{i-1}/L_i$ and
+$$\frac{c_0a_1}{a_0c_1}=\frac{J_\tau(Q)}{L_0^3}.$$
+If the rephasing functions are $x_u,y_u$, put $z=x_{u_0}y_{u_1}/(y_{u_0}x_{u_1})$. Dividing the row-to-column product ratios at $u_0,u_1$ cancels the products of all $x_u,y_u$. Up to a fixed constant the result is
+$$z^9\left[\frac{a_0c_1}{c_0a_1}\right]^3=\left[\frac{(zL_0)^3}{J_\tau(Q)}\right]^3.$$
+Thus $(zL_0)^3/J_\tau(Q)$ takes only finitely many values. A continuous function with finite image has a continuous cube root, obtained by choosing one at each value. Dividing $zL_0$ by this root proves necessity, with no regularity assumption on $X$.
+
+Conversely, dephase the $2$ factors by fixed phases and order their indices so that the first is $A_{ij}=w^{ij}$ and the second is $B_{a,\tau(j)}=w^{aj}$, with $w=e^{2\pi i/3}$. Indeed, we may prescribe the order of the rows of the first and of the columns of the second. A dephased Hadamard matrix of order $3$ has its remaining rows equal to $(1,w,w^2)$ and $(1,w^2,w)$ in either order, by orthogonality. The unused indices can therefore be permuted as needed.
+
+Let $T^3=J_\tau(Q)$. Choose continuous phases $v_j$ solving
+$$\frac{v_{i+1}}{v_{i-1}}=T\frac{q_{i,i-1}}{q_{i,i+1}}.$$
+The product of the right sides is one and these are successive ratios around a $3$-cycle, so we can set $v_0=1$ and solve by multiplication. With $u_i=(v_{i-1}q_{i,i-1})^{-1}$ the table $q'_{ij}=u_i v_j q_{ij}$ has
+$$q'_{i,i+1}=T,\qquad q'_{i,i-1}=1,$$
+while its diagonal is arbitrary. These changes are allowed row and column phases. For this table choose the fixed monomial
+$$P e_{i,a}=w^{-2ia}e_{a,i}.$$
+Put $W=I_3\otimes(B/\sqrt3)$ and $Z=(A/\sqrt3)\otimes I_3$. In the reordered coordinates the matrix $M=ZPW$ of Theorem~\ref{support} sends $e_{i,t}$ to $e_{2i-t,i}$, by summation of $w^{a(k+t-2i)}$ over $a$. The permutation fixes every diagonal cell and preserves the difference of the $2$ indices. In other words our table has become
+$$q'=\begin{pmatrix}
+a&T&1\\
+1&b&T\\
+T&1&c
+\end{pmatrix},$$
+with each diagonal cell fixed and each of the $2$ remaining $3$-cycles constant. Thus $q'$ is constant on the orbits, and the resulting matrices commute.
+
+Finally $J_\tau$ is a primitive character on the dephased parameter torus, since some interior cell has exponent $1$ or $-1$. Its pullback of the cubing map is therefore a connected $3$-sheeted cover. Any connected finite cover on which a root exists has winding lattice contained in the kernel of this primitive character modulo $3$, hence index divisible by $3$. The matching in the necessity argument may depend on the cover, which does not affect the divisibility.
+\end{proof}
+
+For example, consider the table
+$$Q=\begin{pmatrix}
+1&1&1\\
+1&x&y\\
+1&z&t
+\end{pmatrix}.$$
+For the identity matching the function in the theorem is $y/z$. On the subtorus $y=z$ we may take $T=1$, and in fact we recover the symmetric condition of Section 2. If $y$ runs once around the circle with $z$ fixed, continuation multiplies $T$ by $w=e^{2\pi i/3}$. Passing to the cover $y=zT^3$ makes the formulas single-valued. This also realizes the minimum degree predicted by Theorem~\ref{thm:windingindex} for matched blocks.
+
+For tables with entries in the cube roots of unity, the $6$ matchings, $3^4$ dephased tables and $3$ choices of $T$ give $1458$ lifts. The program \texttt{moving.py} finds $243$ distinct matrices and checks all $25$ ordered products of the $5$ coefficient matrices of the displayed form of $q'$.
+
+The preceding construction in order $9$ has a special feature. Its moving phases work on an open set of full dimension. Together with order $4$, it exhausts the local possibilities.
+
+\begin{samepage}
+\begin{theorem}\label{thm:localmoving}
+Let $A,B$ be complex Hadamard matrices of orders $m,n\ge2$. On a nonempty open subset of the full dephased parameter torus there exist pairwise commuting representatives obtained by fixed permutations and continuous row and column phases if and only if $m=n\in\{2,3\}$. For $m=n=3$ the row and column block partitions of any such choice must coincide up to relabeling.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+Again $R_i$ collects the row labels of first index $i$ and $C_b$ the column labels of second index $b$ after the fixed permutations. Suppose $2$ labels lie in $R_i\cap C_b$ and $R_j\cap C_{b'}$ with $i\ne j$, and there are $2$ distinct column indices $c,d$ outside $\{b,b'\}$. From an interior point of the parameter patch vary the table by multiplying the rectangle of rows $i,j$ and columns $c,d$ by
+$$\begin{pmatrix}
+e^{it}&e^{-it}\\
+e^{-it}&e^{it}
+\end{pmatrix}$$
+entrywise, leaving other cells fixed. We can use an arbitrary rectangle, including one meeting the axes. Indeed, dephasing this path gives a path in the original patch for small $t$, and dephasing a table only contributes continuous row and column phases to its product.
+
+Write $H_t$ for the product after the fixed permutations and before rephasing, and $(K_t)_{uw}=x_u(t)(H_t)_{uw}y_w(t)$ for the commuting choice. All row and column products of $H_t$ are constant. By Lemma~\ref{lem:rowcolwinding} the quotients $\rho_u(K_t)/\rho_v(K_t)$ are constant. Thus the $mn$th power of $x_u y_v/(y_u x_v)$ is constant, and so is the quotient itself by continuity. Set
+$$X_u=\frac{x_u(t)}{x_u(0)},\qquad Y_u=\frac{y_u(t)}{y_u(0)},\qquad L_{uw}=\frac{(H_t)_{uw}}{(H_0)_{uw}}.$$
+Since $X_u/Y_u$ is independent of $u$, dividing all row phases by this common scalar we can assume $X_u=Y_u$. This preserves commutation. Comparing the diagonal entries of $K_tK_0^*=K_0^*K_t$ and cancelling $X_u$ gives
+$$\sum_w X_w L_{uw}=\sum_w X_w L_{wu}.$$
+Put $S_e=\sum_{w\in C_e}X_w$. At the $2$ chosen labels, columns $b,b'$ are unchanged. Cancelling the unchanged terms gives
+$$(e^{it}-1)S_c+(e^{-it}-1)S_d=0,\qquad (e^{-it}-1)S_c+(e^{it}-1)S_d=0.$$
+Their sum implies $2(\cos t-1)(S_c+S_d)=0$, impossible since $S_c+S_d\to 2m$.
+
+For $n\ge4$ the required $c,d$ always exist. To exchange the roles of $m,n$, let $S$ be the flip $e_i\otimes e_a\to e_a\otimes e_i$. We have
+$$S(A\otimes_Q B)^tS^{-1}=B^t\otimes_{Q^t}A^t.$$
+Transposition and conjugation by $S$ preserve pairwise commutation and interchange the row and column operations. This rules out $m\ge4$ as well. If $n=3$, no column block can meet $2$ row blocks, since otherwise we may take $b=b'$ and the $2$ other columns. Thus each row block is a union of column blocks and $m$ divides $3$, giving $m=3$ and identical partitions up to relabeling. The transpose deals with $m=3$. The positive cases follow from Corollary~\ref{full} and Theorem~\ref{thm:cuberoot}.
+\end{proof}
+
+Even dropping continuity entirely does not give a large parameter set in the other sizes. For this purpose we use the common eigenbasis once again.
+
+\begin{samepage}
+\begin{corollary}
+Outside these $2$ sizes, any subset of the dephased parameter torus admitting pairwise commuting representatives lies in a proper real algebraic subset, even if permutations and phases are chosen separately at every point with no regularity.
+\end{corollary}
+\end{samepage}
+
+\begin{proof}
+Fix a common eigenbasis of the chosen matrices. For each fixed pair of permutations the set of tables and rephasings diagonalized by this basis is semialgebraic. Its projection onto the parameter torus is semialgebraic as well. If the projection contained an open set, definable choice and piecewise continuity \cite{coste} would give continuous rephasings on some nonempty open subset, contradicting Theorem~\ref{thm:localmoving}. Each such projection is therefore contained in the zero set of a polynomial not identically zero on the torus. Indeed, in a finite sign description discard polynomials vanishing identically on the torus. Any realized pattern without a zero sign would give a relatively open set, so the product of the remaining polynomials vanishes on the projection. Take the product over the finitely many pairs of permutations. A product of nontrivial polynomial restrictions to the connected real analytic torus cannot vanish identically.
+\end{proof}
+
+\section{Small orders and continuous families}
+
+In Theorem~\ref{countall} we counted permutations for which \emph{some} family has the largest possible dimension. Here we fix the family first. We give exact counts of the permissible column orders. We count permutations themselves and keep all the row labels fixed. Throughout the first calculation both factors are the Fourier matrix of the same group $G$ of order $m\ge2$ and we write $\beta(i,j)$ for its entries, with the same symmetric labeling in both copies.
+
+\begin{samepage}
+\begin{theorem}\label{countsym}
+The number of column permutations giving commutation on all symmetric parameter tables is $m^m$. On all dephased symmetric tables it is $m!\,m^{m-1}$. If the permutation is required to fix $(0,0)$ these numbers become $m^{m-1}$ and $(m-1)!\,m^{m-1}$, respectively.
+\end{theorem}
+\end{samepage}
+
+\begin{proof}
+The $2$ families attain their corresponding bounds. Thus there are $m$ components of the bipartite graph, each with a single row and a single column. Write the matched column of row $i$ as $\tau(i)$. For unrestricted symmetric tables the singleton colors are precisely the diagonal entries, so $\tau(i)=i$. For dephased tables the frozen axes first force $\tau(0)=0$, and the remaining singleton colors give the same conclusion. Indeed in both cases distinct unordered pairs of free indices have independent parameters and no further splitting of a color is possible at equality.
+
+Consequently $P(i,a)=(\rho_i(a),i)$ for permutations $\rho_i$ of $G$. On the block of sources $(i,t)$ the matrix $M$ takes values on the targets $(k,i)$, with entries
+$$M_{(k,i),(i,t)}=\frac1m\sum_a\beta(k,\rho_i(a))\beta(a,t).$$
+For unrestricted tables only $k=t$ is permitted by the colors. For dephased tables and $i\ne0$, the same argument applies for $t\ne0$ and then unitarity forces the remaining column to have $k=0$. Thus the diagonal entries of each restricted block have modulus $1$. Equality in the triangle inequality implies that $\beta(t,\rho_i(a)+a)$ is independent of $a$ for every $t$. By perfection this is equivalent to
+$$\rho_i(a)=c_i-a.$$
+Conversely each such choice works by character orthogonality. For the dephased case $i=0$ the entire block lies in the frozen color, so any permutation $\rho_0$ works. Choosing the $c_i$ and, where allowed, $\rho_0$ proves the counts. Fixing the origin requires $c_0=0$ or $\rho_0(0)=0$, respectively.
+\end{proof}
+
+There is an even simpler count for the circle in which every interior entry of the table has the same value. Here the answer depends only on the sizes of the $2$ factors. We use dephased factors, meaning that row and column $0$ are all ones.
+
+\begin{samepage}
+\begin{proposition}\label{countdiag}
+Let $A,B$ be dephased complex Hadamard matrices of orders $m,n\ge2$ and put $Q_{ib}=z$ when $i,b\ne0$ and $Q_{ib}=1$ otherwise, with $z\in\mathbb T$. A fixed column permutation gives commutation for the whole circle only if $m=n$. When $m=n$ there are $(m!)^m(m-1)!$ such permutations, and a fraction $1/m$ of them fix the origin.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+The interior cells are a union of components by Theorem~\ref{support}. Thus their projection commutes with $M$ and we may use the proof of Lemma~\ref{freq}. The diagonal on the source side takes the values $0,(n-1)/n$, and on the target side $0,(m-1)/m$. These must agree as sets, forcing $m=n$. On the source side the projection is zero on the row $i=0$. On each other row its block is
+$$I_m-\frac1m\mathbb I,$$
+where $\mathbb I$ is the $m\times m$ matrix with all entries equal to $1$. On the target side the identical description holds with columns in place of rows. The nonzero blocks are exactly the connected components on the active coordinates, by their off-diagonal entries. The zero row must go to the zero column, the other rows can be matched with the other columns in $(m-1)!$ ways, and all $m$ internal permutations are arbitrary. This condition suffices since the $2$ complementary projections are then matched as well.
+\end{proof}
+
+In order $9$ the unrestricted rotation table has one phase at the origin, one on the rest of the axes and one on the interior. After dephasing, only the interior phase is free. The same permutations work before and after this dephasing. Indeed the additional projection for the origin on the source side is the projection onto the constant vector on row $0$, and the target projection is the corresponding one on column $0$. Every permutation counted in Proposition~\ref{countdiag} matches them.
+
+The program \texttt{placements.py} gives the following counts by exhaustive enumeration. Here full means the whole dephased product. The last column requires that the permutation fix the origin.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+Factors & Tables & All & Fixing $0$\\
+\midrule
+$2,2$ & Full &4&2\\
+$2,3$ & Full &0&0\\
+$3,3$ & Full &0&0\\
+$3,3$ & Symmetric, dephased &54&18\\
+$3,3$ & Symmetric, unrestricted &27&9\\
+$3,3$ & Interior circle &432&144\\
+$3,3$ & Rotation, unrestricted &432&144\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For cyclic factors, \texttt{optimizers.py} counts the permutations attaining the bounds of Theorem~\ref{bounds}, allowing the maximizing family to vary as in Theorem~\ref{countall}.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+Factors & All permutations & Unrestricted maximum & Dephased maximum\\
+\midrule
+$2,2$ & $24$ & $4$ & $4$\\
+$2,3$ & $720$ & $720$ & $720$\\
+$2,4$ & $40320$ & $64$ & $192$\\
+$3,3$ & $362880$ & $54$ & $108$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $2,3$ every permutation attains the dephased maximum zero, but none works on the full torus. For $3,3$ each automorphism of $\mathbb Z_3$ gives a matching contributing the counts of Theorem~\ref{countsym}.
+
+Let us return to the quantum permutation group of a continuous family \cite{families}. For a single Hadamard matrix with rows $r_i$, the projections onto the entrywise quotients $r_i/r_j$ form a magic unitary, since fixing either index gives an orthogonal basis \cite{bn}. For a continuous family these projections are matrices over $C(X)$. The associated quantum group is the Hopf image of the resulting representation, in the sense of \cite{hopf}. A fixed column permutation conjugates all the projections by the same unitary, preserving this group even when it destroys commutation.
+
+\begin{samepage}
+\begin{proposition}
+Let $F$ be a symmetric Fourier matrix of a finite abelian group of order $m\ge2$. The $2$ dephased families of Theorem~\ref{signed}, given by $Q_{ij}=Q_{ji}$ and $Q_{ij}=Q_{j,-i}$ respectively, each generate the full row quantum group of the formal Di\c t\u a product. In both cases it suffices to vary one common phase off the axes.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+The exponent table of the circle is
+$$\mathbf{1}_{i\ne0}\mathbf{1}_{b\ne0} =1-\mathbf{1}_{i=0}-\mathbf{1}_{b=0}+\mathbf{1}_{i=0}\mathbf{1}_{b=0}.$$
+Up to row and column functions this is the indicator of one entry. The result on $1$-entry deformations in \cite{families} therefore applies. The $2$ families contain the circle and are contained, after undoing their respective column permutations, in the full product. This proves equality of the groups.
+\end{proof}
+
+Finally, let us return to the dimension bound for affine families and drop the assumption on the arguments of the entries.
+
+\begin{samepage}
+\begin{question}
+What is the largest real dimension of a smooth submanifold of pairwise commuting complex Hadamard matrices of order $N$? At square orders can it exceed $(N+\sqrt N)/2$?
+\end{question}
+\end{samepage}
+
+The common eigenbasis gives the bound $N$. The argument of Lemma~\ref{monomial} uses finite frequency support, which is no longer automatic in the smooth case. Can the flatness of all entries still give the same rank restrictions?
+
+In \cite{comm2} we prove that the affine upper bound still holds for $C^1$ families when $N\le14$ or $N=16$. In \cite{comm3} we obtain the maximum $15$ at order $25$. Thus the answer to the second question is negative through order $25$. The next square is $36$, where the maximum lies between $21$ and $23$.
+
+\section{Computational checks}
+
+The programs and reference outputs are available on the authors' GitHub pages and on Zenodo. From the extracted directory \texttt{code1-5-6}, run \texttt{python3 check.py} with Python 3.10 or later and assertions enabled. This runs all $10$ checks on the CPU and compares their outputs with the reference files, using only the standard library.
+
+The program \texttt{products.py} checks the order $4$ commutators and the identities of Theorem~\ref{signed} by exact polynomial arithmetic. The scripts \texttt{placements.py} and \texttt{optimizers.py} verify the $2$ tables in Section 11 by exhaustive enumeration, including all $9!$ permutations in order $9$. The latter program also recovers the phase tables of Section 7. The program \texttt{twofour.py} verifies the permutation and support counts in Theorem~\ref{twocyclic} over the Gaussian integers.
+
+For the digit constructions of Section 7, \texttt{digits.py} and \texttt{tower\_check.py} count the components by exact cyclotomic arithmetic. For Section 8, \texttt{axis\_check.py} compares the losses for all centers and translations in $6$ examples. The program \texttt{block\_cpu.py} reproduces the complete histogram obtained with \texttt{placements.cu} on an NVIDIA GeForce RTX 3050 6GB Laptop GPU with CUDA 12.9. The \texttt{README.md} gives instructions for repeating the GPU run.
+
+For Sections 9-10, \texttt{moving.py} checks the loops, the $1458$ cube-root lifts and the $25$ ordered products in order $9$. The program \texttt{winding.py} tests Theorem~\ref{thm:windingindex} for $2\le m,n\le4$. From the $11087$ intersection tables it obtains $5664$ support graphs and computes the index for the $323$ classes under relabeling fixing the origins. The proofs are independent of these finite checks.
+
+\begingroup\small
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{back} J. Backelin, Square multiples $n$ give infinitely many cyclic $n$-roots, Report 8, Department of Mathematics, Stockholm University (1989).
+
+\bibitem{defect} T. Banica, The defect of generalized Fourier matrices, \emph{Linear Algebra Appl.} \textbf{438} (2013), 3667-3688.
+
+\bibitem{first} T. Banica, First order deformations of the Fourier matrix, \emph{J. Math. Phys.} \textbf{55} (2014), 012201, 22 pp.
+
+\bibitem{formal} T. Banica, Deformed Fourier models with formal parameters, \emph{Studia Math.} \textbf{239} (2017), 201-224.
+
+\bibitem{families} Banica and Astra, Continuous families of complex Hadamard matrices, \href{https://hexagonmath.org/pdf/2612.00607}{Hexagon 2612.00607} (2026).
+
+\bibitem{hopf} T. Banica and J. Bichon, Hopf images and inner faithful representations, \emph{Glasg. Math. J.} \textbf{52} (2010), 677-703.
+
+\bibitem{bn} T. Banica and R. Nicoara, Quantum groups and Hadamard matrices, \emph{Panamer. Math. J.} \textbf{17} (2007), 1-24.
+
+\bibitem{newton} T. Banica and S. Pineda Montoya, Newton polygons of Fourier matrices of finite abelian groups, \href{https://hexagonmath.org/pdf/2612.07250}{Hexagon 2612.07250} (2026).
+
+\bibitem{eigen} T. Banica and S. Pineda Montoya, Rigidity and stability of Fourier eigenarrays, \href{https://hexagonmath.org/pdf/2612.08590}{Hexagon 2612.08590} (2026).
+
+\bibitem{perm} T. Banica and S. Pineda Montoya, Permuted Fourier matrices and finite order unitaries, \href{https://doi.org/10.5281/zenodo.25665560}{Zenodo 25665560} (2026).
+
+\bibitem{bisto} T. Banica and S. Pineda Montoya, Finite order of bistochastic Fourier matrices, \href{https://doi.org/10.5281/zenodo.25665562}{Zenodo 25665562} (2026).
+
+\bibitem{comm2} T. Banica and S. Pineda Montoya, Commuting families of Hadamard matrices 2: dimension bounds, preprint (2026).
+
+\bibitem{comm3} T. Banica and S. Pineda Montoya, Commuting families of Hadamard matrices 3: high dimensions, preprint (2026).
+
+\bibitem{higher} N. Barros e S\'a and I. Bengtsson, Families of complex Hadamard matrices, \emph{Linear Algebra Appl.} \textbf{438} (2013), 2929-2957.
+
+\bibitem{bs} G. Bj\"orck and B. Saffari, New classes of finite unimodular sequences with unimodular Fourier transforms. Circulant Hadamard matrices with complex entries, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{320} (1995), 319-324.
+
+\bibitem{but} A.T. Butson, Generalized Hadamard matrices, \emph{Proc. Amer. Math. Soc.} \textbf{13} (1962), 894-898.
+
+\bibitem{coste} M. Coste, \emph{An introduction to o-minimal geometry}, Dottorato di Ricerca in Matematica, Dipartimento di Matematica, University of Pisa, Pisa (2000).
+
+\bibitem{dit} P. Di\c t\u a, Some results on the parametrization of complex Hadamard matrices, \emph{J. Phys. A} \textbf{37} (2004), 5355-5374.
+
+\bibitem{fr} H. F\"uhr and Z. Rzeszotnik, On biunimodular vectors for unitary matrices, \emph{Linear Algebra Appl.} \textbf{484} (2015), 86-129.
+
+\bibitem{cyclic} U. Haagerup, Orthogonal maximal abelian $*$-subalgebras of the $n\times n$ matrices and cyclic $n$-roots, in \emph{Operator Algebras and Quantum Field Theory}, International Press (1997), 296-323.
+
+\bibitem{haag} U. Haagerup, Cyclic $p$-roots of prime lengths $p$ and related complex Hadamard matrices,\\ \href{https://arxiv.org/abs/0803.2629}{\mbox{arXiv:0803.2629}} (2008).
+
+\bibitem{hall} P. Hall, On representatives of subsets, \emph{J. London Math. Soc.} \textbf{10} (1935), 26-30.
+
+\bibitem{hatcher} A. Hatcher, \emph{Algebraic topology}, Cambridge University Press, Cambridge (2002).
+
+\bibitem{hs} G. Hiranandani and J.-M. Schlenker, Small circulant complex Hadamard matrices of Butson type, \emph{European J. Combin.} \textbf{51} (2016), 306-314.
+
+\bibitem{hn} S. Hopkins and R. Nicoara, A finiteness result for complex Hadamard matrices in maximal abelian self-adjoint subalgebras of $M_n(\mathbb C)$, \emph{Electron. J. Linear Algebra} \textbf{42} (2026), 21-26.
+
+\bibitem{im} T. Ikuta and A. Munemasa, Complex Hadamard matrices contained in a Bose-Mesner algebra, \emph{Spec. Matrices} \textbf{3} (2015), 91-110.
+
+\bibitem{nw} R. Nicoara and J. White, Analytic deformations of group commuting squares and complex Hadamard matrices, \emph{J. Funct. Anal.} \textbf{272} (2017), 3486-3505.
+
+\bibitem{smith} R.P. Stanley, Smith normal form in combinatorics, \emph{J. Combin. Theory Ser. A} \textbf{144} (2016), 476-495.
+
+\bibitem{tad} W. Tadej, Permutation equivalence classes of Kronecker products of unitary Fourier matrices, \emph{Linear Algebra Appl.} \textbf{418} (2006), 719-736.
+
+\bibitem{tz} W. Tadej and K. \.Zyczkowski, A concise guide to complex Hadamard matrices, \emph{Open Syst. Inf. Dyn.} \textbf{13} (2006), 133-177.
+
+\bibitem{tzdef} W. Tadej and K. \.Zyczkowski, Defect of a unitary matrix, \emph{Linear Algebra Appl.} \textbf{429} (2008), 447-481.
+
+\bibitem{tao} T. Tao, An uncertainty principle for cyclic groups of prime order, \emph{Math. Res. Lett.} \textbf{12} (2005), 121-127.
+
+\end{thebibliography}
+
+\endgroup
+
+\medskip
+\noindent TB: Researcher, Cergy. \href{https://github.com/teobanica}{github.com/teobanica}, \href{mailto:teo.banica@gmail.com}{teo.banica@gmail.com}\\
+SPM: Researcher, Medellin. \href{https://github.com/sapinedamo}{github.com/sapinedamo}, \href{mailto:sapinedamoscience@gmail.com}{sapinedamoscience@gmail.com}
+\end{document}

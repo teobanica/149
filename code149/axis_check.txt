@@ -1,0 +1,6 @@
+p=2 a=3 r=1: 256 column comparisons; minimum total=16
+p=2 a=4 r=1: 1024 column comparisons; minimum total=20
+p=2 a=5 r=0: 1024 column comparisons; minimum total=12
+p=3 a=2 r=1: 729 column comparisons; minimum total=30
+p=3 a=3 r=0: 729 column comparisons; minimum total=14
+p=5 a=2 r=0: 625 column comparisons; minimum total=18

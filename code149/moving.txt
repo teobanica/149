@@ -1,0 +1,5 @@
+6 matchings x 81 tables x 3 roots = 1458 lifts
+Distinct matrices: 243
+All 25 ordered support products commute exactly.
+Number of admissible single-coordinate loops (out of four) -> multiplicity: [(0, 346032), (1, 16416), (2, 432)]
+All checks passed.

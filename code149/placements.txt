@@ -1,0 +1,12 @@
+m n family permutations commuting fixing_origin
+2 2 full 24 4 2
+2 3 full 720 0 0
+3 3 full 362880 0 0
+3 3 symmetric 362880 54 18
+3 3 symmetric_all 362880 27 9
+3 3 diagonal 362880 432 144
+3 3 rotation 362880 432 144
+quotient 2 4 gcd 2 independent phases 3
+quotient 3 6 gcd 3 independent phases 6
+quotient 4 6 gcd 2 independent phases 3
+quotient 6 9 gcd 3 independent phases 6

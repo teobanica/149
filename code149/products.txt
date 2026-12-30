@@ -1,0 +1,7 @@
+order 4 before the swap, commutator entry (2,2) = 2(r-q)
+m 2 symmetric phases 3 Hadamard and H_Q H_R = H_R H_Q = H_(QR) H_1
+m 2 quarter-turn phases 3 Hadamard and H_Q H_R = H_R H_Q = H_(QR) H_1
+m 3 symmetric phases 6 Hadamard and H_Q H_R = H_R H_Q = H_(QR) H_1
+m 3 quarter-turn phases 3 Hadamard and H_Q H_R = H_R H_Q = H_(QR) H_1
+m 4 symmetric phases 10 Hadamard and H_Q H_R = H_R H_Q = H_(QR) H_1
+m 4 quarter-turn phases 6 Hadamard and H_Q H_R = H_R H_Q = H_(QR) H_1

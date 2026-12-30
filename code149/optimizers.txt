@@ -1,0 +1,7 @@
+m n permutations optimal_unrestricted optimal_dephased
+2 2 24 4 4
+2 3 720 720 720
+2 4 40320 64 192
+3 3 362880 54 108
+epsilon 0 abcb bded cefe bded dimensions 6 3
+epsilon 1 abcb bdbe cbfb bebg dimensions 7 4
